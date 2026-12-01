@@ -73,6 +73,47 @@ function enterFiowisApp(targetTab = 'home') {
     requestAnimationFrame(() => {
         switchTab(targetTab || 'home');
     });
+    function switchTab(tabId) {
+    const panels = ['home', 'passer', '3dshapes', 'liniaal', 'grafiek', 'vormen', 'game', 'pomodoro', 'overons'];
+    
+    panels.forEach(p => {
+        const el = document.getElementById(`panel-${p}`);
+        if (el) {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+        
+        const tabBtn = document.getElementById(`tab-${p}`);
+        if (tabBtn) {
+            tabBtn.classList.remove('border-sky-600', 'text-sky-600', 'dark:text-sky-400', 'font-semibold');
+            tabBtn.classList.add('border-transparent', 'text-slate-500');
+        }
+    });
+
+    const activePanel = document.getElementById(`panel-${tabId}`);
+    if (activePanel) {
+        activePanel.classList.remove('hidden');
+        if (['passer', 'liniaal', '3dshapes', 'grafiek', 'overons'].includes(tabId)) {
+            activePanel.classList.add('flex');
+        }
+    }
+
+    const activeTabBtn = document.getElementById(`tab-${tabId}`);
+    if (activeTabBtn) {
+        activeTabBtn.classList.remove('border-transparent', 'text-slate-500');
+        activeTabBtn.classList.add('border-sky-600', 'text-sky-600', 'dark:text-sky-400', 'font-semibold');
+    }
+
+    currentTab = tabId;
+
+    requestAnimationFrame(() => {
+        if (tabId === 'passer') initCompassCanvas();
+        if (tabId === 'liniaal') initRulerCanvas();
+        if (tabId === '3dshapes') init3DScene();
+        if (tabId === 'grafiek') drawFunction();
+        if (tabId === 'game') startNewGame();
+    });
+}
 }
 
 function showLandingPage() {

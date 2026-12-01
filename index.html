@@ -232,6 +232,9 @@
                 <button type="button" onclick="switchTab('pomodoro')" id="tab-pomodoro" class="tab-btn px-3 py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center space-x-2 whitespace-nowrap">
                     <i class="fa-solid fa-stopwatch text-amber-500"></i> <span>Pomodoro & Streak</span>
                 </button>
+                <button type="button" onclick="switchTab('overons')" id="tab-overons" class="tab-btn px-3 py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center space-x-2 whitespace-nowrap">
+                    <i class="fa-solid fa-users text-teal-500"></i> <span>Over Ons</span>
+                </button>
             </div>
         </header>
 
@@ -309,6 +312,45 @@
                         </div>
                         <h3 class="font-bold text-sm text-slate-900 dark:text-white">Formules & Voorbeelden</h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400">Helder overzicht van wiskundige formules voor klas 1 met getallenvoorbeelden.</p>
+                    </div>
+                </div>
+
+                <!-- Over Ons Kaart op Home -->
+                <div class="flex justify-center pt-2">
+                    <div onclick="switchTab('overons')" class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm hover:border-teal-500 cursor-pointer transition flex items-center space-x-4 w-full max-w-md group">
+                        <div class="w-12 h-12 rounded-xl bg-teal-100 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center text-xl group-hover:scale-110 transition shrink-0">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base text-slate-900 dark:text-white">Over Ons</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Ontdek wie wij zijn en onze missie achter Fiowis.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel Over Ons -->
+            <section id="panel-overons" class="hidden flex-1 flex-col space-y-6 max-w-4xl mx-auto w-full">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-10 shadow-sm space-y-6">
+                    <div class="flex items-center space-x-3 border-b border-slate-100 dark:border-slate-700 pb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-100 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Over Ons</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Ontdek wie wij zijn en wat we doen.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Missie & Visie</h3>
+                        <p>
+                            Welkom! Wij zijn een gepassioneerd team dat zich inzet voor het leveren van de beste kwaliteit en service. 
+                            Onze missie is om innovatieve oplossingen te bieden en onze klanten altijd op de eerste plaats te zetten.
+                        </p>
+                        <p>
+                            Met jarenlange ervaring in ons vakgebied werken we elke dag hard om onze doelen te bereiken en verwachtingen te overtreffen.
+                        </p>
                     </div>
                 </div>
             </section>
