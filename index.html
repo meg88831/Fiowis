@@ -1,1492 +1,996 @@
 <!DOCTYPE html>
-<html lang="nl" class="dark scroll-smooth">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fiowis - Slimmer leren. Beter scoren.</title>
-
-    <!-- Tailwind CSS -->
+    <title>Fiowis - Virtuele Passer &amp; Metro Runner</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Three.js & OrbitControls for 3D Shapes -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-    <!-- Custom Stylesheet -->
-    <link rel="stylesheet" href="style.css">
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        fiowis: {
-                            bg: '#08080C',
-                            card: '#111118',
-                            cardHover: '#171722',
-                            border: 'rgba(255, 255, 255, 0.08)',
-                            primary: '#7c5dfa',
-                            primaryHover: '#6366f1',
-                            accent: '#8B5CF6',
-                            glow: 'rgba(124, 93, 250, 0.35)'
-                        }
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.3s ease-out forwards',
-                        'slide-up': 'slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0' },
-                            '100%': { opacity: '1' },
-                        },
-                        slideUp: {
-                            '0%': { opacity: '0', transform: 'translateY(14px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="styles (4).css">
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased bg-[#08080C] text-white selection:bg-fiowis-primary selection:text-white">
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white">
 
-    <!-- Subtiele krijtbord wiskunde-achtergrond -->
-    <div class="math-bg-pattern" aria-hidden="true">
-        <svg class="w-full h-full opacity-95" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <pattern id="math-grid" width="800" height="600" patternUnits="userSpaceOnUse">
-                    <text x="45" y="75" class="chalk-formula" font-size="28">a² + b² = c²</text>
-                    <text x="580" y="95" class="chalk-formula" font-size="32">E = mc²</text>
-                    <text x="320" y="60" class="chalk-formula" font-size="24">π ≈ 3,14159</text>
-                    <text x="110" y="260" class="chalk-formula" font-size="26">x = (-b ± √(b² - 4ac)) / 2a</text>
-                    <text x="520" y="290" class="chalk-formula" font-size="28">f(x) = ax² + bx + c</text>
-                    <text x="65" y="470" class="chalk-formula" font-size="25">sin²(α) + cos²(α) = 1</text>
-                    <text x="460" y="510" class="chalk-formula" font-size="26">∫ f(x) dx = F(x) + C</text>
-                    <text x="260" y="410" class="chalk-formula" font-size="22">lim (x→∞) (1 + 1/x)ˣ = e</text>
-                    <polygon points="680,160 750,230 680,230" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1.5"/>
-                    <circle cx="180" cy="150" r="35" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.5"/>
-                </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#math-grid)" />
-        </svg>
-    </div>
+    <div class="math-bg-pattern"></div>
 
-    <!-- =====================================================================
-         LANDINGSPAGINA (HERO + OVER ONS + FEATURES)
-         ===================================================================== -->
-    <div id="landingPage" class="fiowis-landing flex flex-col relative z-10">
-        <div class="fiowis-chalkboard-bg min-h-screen flex flex-col justify-between">
-            <!-- Top Navigatiebalk -->
-            <nav class="w-full border-b border-white/10 bg-[#08080C]/70 backdrop-blur-xl px-6 sm:px-10 lg:px-14 h-20 flex items-center justify-between sticky top-0 z-30">
-                <a href="#landingPage" class="flex items-center space-x-3 group">
-                    <div class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 group-hover:border-fiowis-primary/60 transition-all">
-                        <svg viewBox="0 0 40 40" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M11 7H34L31.5 12.5H15.5L11 7Z" fill="white"/>
-                            <path d="M9.5 17.5H28.5L26 23H13.5L9.5 17.5Z" fill="#A594FF"/>
-                            <path d="M11 7L16.5 12.5L11.5 33H5.5L11 7Z" fill="white"/>
-                        </svg>
-                    </div>
-                    <span class="font-display font-extrabold text-xl tracking-tight text-white">Fiow<span class="fiowis-dot-i">ı</span>s</span>
-                </a>
+    <!-- =================================================================
+         1. LANDINGSPAGINA VIEW
+         ================================================================= -->
+    <div id="landing-view" class="min-h-screen flex flex-col justify-between fiowis-chalkboard-bg relative">
+        <header class="w-full max-w-6xl mx-auto px-6 py-6 flex items-center justify-between z-10">
+            <a href="#" onclick="appNav.showLanding(); return false;" class="text-2xl font-extrabold tracking-tight flex items-center gap-1">
+                <span>F<span class="fiowis-dot-i">ı</span>ow<span class="fiowis-dot-i">ı</span>s</span>
+            </a>
 
-                <div class="flex items-center space-x-5 sm:space-x-8">
-                    <a href="#landingPage" class="fiowis-nav-link active hidden sm:inline-block">Home</a>
-                    <a href="#landing-over-ons" class="fiowis-nav-link hidden sm:inline-block">Over ons</a>
-                    <a href="#landing-features" class="fiowis-nav-link hidden sm:inline-block">Features</a>
-                    <button type="button" onclick="enterFiowisApp('dashboard')" class="fiowis-btn-primary px-5 py-2.5 rounded-full text-white text-xs sm:text-sm font-semibold cursor-pointer">
-                        Open web-app
-                    </button>
-                </div>
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#features" class="fiowis-nav-link active">Functies</a>
+                <a href="#uitleg" class="fiowis-nav-link">Hoe het werkt</a>
             </nav>
 
-            <!-- Hero Midden -->
-            <div class="flex-1 flex flex-col items-center justify-center text-center px-6 py-12">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-fiowis-primary/15 border border-fiowis-primary/30 text-indigo-300 text-xs font-semibold tracking-wide uppercase mb-5">
-                    <span class="w-2 h-2 rounded-full bg-fiowis-primary animate-pulse"></span>
-                    Het Interactieve Wiskunde Leerplatform
-                </div>
-
-                <div class="flex items-center justify-center space-x-3 sm:space-x-5 mb-3">
-                    <svg class="w-14 h-14 sm:w-20 sm:h-20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M11 7H34L31.5 12.5H15.5L11 7Z" fill="white"/>
-                        <path d="M9.5 17.5H28.5L26 23H13.5L9.5 17.5Z" fill="#A594FF"/>
-                        <path d="M11 7L16.5 12.5L11.5 33H5.5L11 7Z" fill="white"/>
-                    </svg>
-                    <h1 class="font-display font-extrabold text-5xl sm:text-7xl md:text-8xl tracking-tight text-white select-none">
-                        F<span class="fiowis-dot-i">ı</span>owis
-                    </h1>
-                </div>
-
-                <p class="font-display font-bold text-2xl sm:text-4xl tracking-tight mt-1">
-                    <span class="text-white">Slimmer leren.</span>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7c5dfa] to-[#A78BFA]"> Beter scoren.</span>
-                </p>
-
-                <p class="mt-4 max-w-xl text-sm sm:text-base text-gray-300 leading-relaxed">
-                    De wiskunde app die jou helpt met oefenen, AI-uitleg, 3D-figuren, digitale tekentools en educatieve games – speciaal ontwikkeld voor scholieren.
-                </p>
-
-                <div class="mt-8 flex flex-wrap justify-center gap-4">
-                    <button type="button" onclick="enterFiowisApp('dashboard')" class="fiowis-btn-primary px-8 py-4 rounded-full text-sm sm:text-base font-bold inline-flex items-center space-x-3 cursor-pointer">
-                        <span>Ga naar de app</span>
-                        <i class="fa-solid fa-arrow-right text-sm"></i>
-                    </button>
-                    <a href="#landing-features" class="px-7 py-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-sm sm:text-base font-semibold text-white transition">
-                        Bekijk alle tools
-                    </a>
-                </div>
-            </div>
-
-            <!-- Scroll Indicator -->
-            <div class="pb-7 flex justify-center">
-                <a href="#landing-over-ons" class="fiowis-scroll-pill" aria-label="Scroll naar beneden">
-                    <i class="fa-solid fa-chevron-down text-xs"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Over ons & Features Sectie -->
-        <div id="landing-over-ons" class="bg-[#08080C]/95 border-t border-white/10 py-16 px-6 sm:px-10 lg:px-14">
-            <div class="max-w-6xl mx-auto space-y-14">
-                <!-- Over Ons -->
-                <div class="glass-card max-w-3xl mx-auto text-center space-y-5 p-8 sm:p-10 rounded-3xl">
-                    <span class="px-3 py-1 rounded-full bg-fiowis-primary/15 border border-fiowis-primary/40 text-indigo-300 text-xs font-semibold uppercase tracking-wider">
-                        Over Ons
-                    </span>
-                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">
-                        Het team achter de app
-                    </h2>
-                    <div class="text-sm sm:text-base text-gray-300 leading-relaxed space-y-4 text-left selectable-text">
-                        <p class="text-[#9c8ff9] font-semibold text-center text-lg mb-4">
-                            Hoi! Wij zijn Juna, Sanne, Megan en Maud – vier enthousiaste leerlingen van het Fioretti College in Lisse.
-                        </p>
-                        <p>
-                            Voor een schoolproject kregen wij de uitdaging om iets te bedenken waar scholieren écht iets aan hebben. Omdat wiskunde voor veel leerlingen soms best een lastig (of saai) vak kan zijn, besloten wij de handen ineen te slaan. Ons doel? Een wiskunde-app ontwikkelen die het oefenen en leren van wiskunde makkelijker, overzichtelijker en vooral een stuk leuker maakt!
-                        </p>
-                        <p>
-                            We wilden niet zomaar een digitaal lesboek maken, maar een app met handige, interactieve tools. Daarom hebben we in ons prototype functies gebouwd die je direct helpen bij het maken van je opdrachten, zoals een virtuele passer, een digitale geodriehoek, 3D-figuren én een AI-tutor. En omdat leren door te spelen vaak het beste werkt, hebben we ook uitdagende oefenspellen en Metro Runner toegevoegd!
-                        </p>
-                        <p>
-                            Op dit moment zijn we druk bezig met het testen van ons prototype en verzamelen we feedback van wiskundedocenten (zoals op het FIO in Hillegom!) en medeleerlingen.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Features Grid -->
-                <div id="landing-features" class="space-y-8 pt-4">
-                    <div class="max-w-2xl mx-auto text-center space-y-2">
-                        <span class="px-3 py-1 rounded-full bg-fiowis-primary/15 border border-fiowis-primary/40 text-indigo-300 text-xs font-semibold uppercase tracking-wider">
-                            Features
-                        </span>
-                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Alles voor wiskunde op één plek</h2>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                        <div onclick="enterFiowisApp('opdrachten')" class="glass-card glass-card-interactive rounded-2xl p-6 cursor-pointer space-y-3 group">
-                            <div class="w-11 h-11 rounded-xl bg-fiowis-primary/20 text-indigo-300 flex items-center justify-center text-lg group-hover:scale-110 transition">
-                                <i class="fa-solid fa-pen-ruler"></i>
-                            </div>
-                            <h3 class="font-bold text-base text-white">Extra Opdrachten & AI</h3>
-                            <p class="text-xs text-gray-400 leading-relaxed">Oefen Algebra, Meetkunde en Procenten met stapsgewijze uitleg en onze AI Wiskunde Tutor.</p>
-                        </div>
-
-                        <div onclick="enterFiowisApp('tools')" class="glass-card glass-card-interactive rounded-2xl p-6 cursor-pointer space-y-3 group">
-                            <div class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-lg group-hover:scale-110 transition">
-                                <i class="fa-solid fa-compass-drafting"></i>
-                            </div>
-                            <h3 class="font-bold text-base text-white">Passer & Geodriehoek</h3>
-                            <p class="text-xs text-gray-400 leading-relaxed">Teken nauwkeurige cirkels, draai de geodriehoek, plot grafieken en gebruik de ABC-formule.</p>
-                        </div>
-
-                        <div onclick="enterFiowisApp('3d')" class="glass-card glass-card-interactive rounded-2xl p-6 cursor-pointer space-y-3 group">
-                            <div class="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center text-lg group-hover:scale-110 transition">
-                                <i class="fa-solid fa-cube"></i>
-                            </div>
-                            <h3 class="font-bold text-base text-white">3D Figuren & Formules</h3>
-                            <p class="text-xs text-gray-400 leading-relaxed">Draai kubussen, cilinders, bollen en piramides in 3D en bereken direct inhoud en oppervlakte.</p>
-                        </div>
-
-                        <div onclick="enterFiowisApp('gamen')" class="glass-card glass-card-interactive rounded-2xl p-6 cursor-pointer space-y-3 group">
-                            <div class="w-11 h-11 rounded-xl bg-fuchsia-500/20 text-fuchsia-300 flex items-center justify-center text-lg group-hover:scale-110 transition">
-                                <i class="fa-solid fa-gamepad"></i>
-                            </div>
-                            <h3 class="font-bold text-base text-white">Gamen & Metro Runner</h3>
-                            <p class="text-xs text-gray-400 leading-relaxed">Scoor 10 punten met Getal &amp; Ruimte opdrachten en speel Metro Runner vrij met outfit-shop!</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         HOOFD APPLICATIE SHELL
-         ===================================================================== -->
-    <div id="appShell" class="hidden flex-1 flex-col min-h-screen">
-
-        <!-- STICKY HEADER & NAVIGATIE -->
-        <header class="sticky top-0 z-40 border-b border-white/10 bg-[#08080C]/85 backdrop-blur-xl">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
-                
-                <!-- Fiowis Logo -->
-                <button onclick="navigateTo('dashboard')" class="flex items-center gap-2.5 group focus:outline-none text-left shrink-0" title="Terug naar Dashboard">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 group-hover:border-fiowis-primary/60 transition-all">
-                        <svg viewBox="0 0 40 40" class="w-6 h-6 sm:w-7 sm:h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M11 7H34L31.5 12.5H15.5L11 7Z" fill="white"/>
-                            <path d="M9.5 17.5H28.5L26 23H13.5L9.5 17.5Z" fill="#A594FF"/>
-                            <path d="M11 7L16.5 12.5L11.5 33H5.5L11 7Z" fill="white"/>
-                        </svg>
-                    </div>
-                    <div class="flex items-baseline">
-                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white">Fiow</span>
-                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white relative">
-                            i
-                            <span class="absolute -top-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-fiowis-primary"></span>
-                        </span>
-                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white">s</span>
-                    </div>
-                </button>
-
-                <!-- Navigatieknoppen (Desktop) -->
-                <nav class="hidden xl:flex items-center gap-1 bg-white/[0.03] border border-white/10 p-1.5 rounded-full">
-                    <button onclick="navigateTo('dashboard')" id="nav-btn-dashboard" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-fiowis-primary text-white transition-all">
-                        Dashboard
-                    </button>
-                    <button onclick="navigateTo('opdrachten')" id="nav-btn-opdrachten" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/5 transition-all">
-                        Opdrachten
-                    </button>
-                    <button onclick="navigateTo('tools')" id="nav-btn-tools" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/5 transition-all">
-                        Tools &amp; Passer
-                    </button>
-                    <button onclick="navigateTo('3d')" id="nav-btn-3d" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/5 transition-all">
-                        3D &amp; Formules
-                    </button>
-                    <button onclick="navigateTo('gamen')" id="nav-btn-gamen" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5">
-                        <span>Gamen</span>
-                        <span id="nav-points-badge" class="px-1.5 py-0.5 rounded-full bg-fuchsia-500/20 text-fuchsia-300 text-[10px] font-mono">0/10</span>
-                    </button>
-                    <button onclick="navigateTo('pomodoro')" id="nav-btn-pomodoro" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/5 transition-all">
-                        Pomodoro
-                    </button>
-                </nav>
-
-                <!-- Rechts: Geheime Titel, PIEP-teller, Streak, XP & AI Tutor -->
-                <div class="flex items-center gap-1.5 sm:gap-2.5">
-                    <!-- Geheime beloningsbadge -->
-                    <button type="button" id="secretTitleHeaderBadge" onclick="openChickBonusModal()" class="hidden items-center gap-1.5 bg-amber-500/15 border border-amber-400/40 px-2.5 py-1.5 rounded-full text-xs font-bold text-amber-300 cursor-pointer hover:scale-105 transition" title="Geheime titel vrijgespeeld!">
-                        <span>🐥</span>
-                        <span class="hidden 2xl:inline">Kuikentje van de Wiskunde</span>
-                    </button>
-
-                    <!-- PIEP-teller -->
-                    <button type="button" id="piepHeaderBadge" onclick="handlePiepBadgeClick()" class="flex items-center gap-1.5 bg-purple-500/15 border border-purple-400/40 px-2.5 py-1.5 rounded-full text-xs font-extrabold text-amber-300 cursor-pointer hover:scale-105 transition" title="PIEP-teller: Geheime kuikentjes-bonusopgaven">
-                        <span>🐥</span>
-                        <span>PIEP: <span id="piepCountText" class="font-mono text-white">0</span></span>
-                    </button>
-
-                    <!-- Studie Streak -->
-                    <button onclick="navigateTo('pomodoro')" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition" title="Bekijk je Studie Streak">
-                        <i class="fa-solid fa-fire text-amber-400 animate-flame"></i>
-                        <span id="streakCountText">2d</span>
-                    </button>
-
-                    <!-- XP Teller -->
-                    <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-gray-300">
-                        <i class="fa-solid fa-bolt text-indigo-400"></i>
-                        <span id="header-xp">120 XP</span>
-                    </div>
-
-                    <!-- Terug naar Landingspagina -->
-                    <button type="button" onclick="showLandingPage()" class="p-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white text-xs transition" title="Terug naar Landingspagina">
-                        <i class="fa-solid fa-house"></i>
-                    </button>
-
-                    <!-- Vraag AI Tutor knop -->
-                    <button onclick="openTutorModal()" class="fiowis-btn-primary px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white flex items-center gap-2 shrink-0">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        <span class="hidden sm:inline">Vraag AI Tutor</span>
-                        <span class="sm:hidden">AI</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Mobiele & Tablet sub-navigatie -->
-            <div class="xl:hidden border-t border-white/5 px-3 py-2 flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto no-scrollbar bg-[#08080C]/90">
-                <button onclick="navigateTo('dashboard')" id="m-nav-dashboard" class="m-nav-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-fiowis-primary text-white whitespace-nowrap">Dashboard</button>
-                <button onclick="navigateTo('opdrachten')" id="m-nav-opdrachten" class="m-nav-pill px-3 py-1.5 rounded-full text-xs font-semibold text-gray-300 whitespace-nowrap">Opdrachten</button>
-                <button onclick="navigateTo('tools')" id="m-nav-tools" class="m-nav-pill px-3 py-1.5 rounded-full text-xs font-semibold text-gray-300 whitespace-nowrap">Tools &amp; Passer</button>
-                <button onclick="navigateTo('3d')" id="m-nav-3d" class="m-nav-pill px-3 py-1.5 rounded-full text-xs font-semibold text-gray-300 whitespace-nowrap">3D &amp; Formules</button>
-                <button onclick="navigateTo('gamen')" id="m-nav-gamen" class="m-nav-pill px-3 py-1.5 rounded-full text-xs font-semibold text-gray-300 whitespace-nowrap">Gamen</button>
-                <button onclick="navigateTo('pomodoro')" id="m-nav-pomodoro" class="m-nav-pill px-3 py-1.5 rounded-full text-xs font-semibold text-gray-300 whitespace-nowrap">Pomodoro</button>
-            </div>
+            <button onclick="appNav.openApp('passer')" class="fiowis-btn-primary px-5 py-2.5 rounded-xl font-semibold text-sm text-white cursor-pointer">
+                Ga naar de app →
+            </button>
         </header>
 
-        <!-- HOOFDCONTENT -->
-        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+        <main class="max-w-5xl mx-auto px-6 py-12 text-center flex-1 flex flex-col items-center justify-center z-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-medium mb-6">
+                <span>✨ Interactieve Meetkunde &amp; Wiskunde Game</span>
+            </div>
 
-            <!-- ========================================================= -->
-            <!-- 1. DASHBOARD VIEW                                         -->
-            <!-- ========================================================= -->
-            <section id="view-dashboard" class="animate-fade-in space-y-8 sm:space-y-10">
-                
-                <div class="text-center max-w-2xl mx-auto space-y-3 pt-1">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-fiowis-primary/15 border border-fiowis-primary/30 text-indigo-300 text-xs font-semibold tracking-wide uppercase">
-                        <span class="w-2 h-2 rounded-full bg-fiowis-primary animate-pulse"></span>
-                        Fiowis Leerplatform
-                    </div>
-                    <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white">
-                        Waar wil je vandaag mee <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7c5dfa] to-[#A78BFA]">aan de slag?</span>
-                    </h1>
-                    <p class="text-gray-400 text-sm sm:text-base">
-                        Kies hieronder een onderdeel: oefen met extra opdrachten, gebruik passer &amp; 3D-tools, of scoor 10 punten in de game om <strong>Metro Runner</strong> vrij te spelen!
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                Teken met de <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-indigo-300">Virtuele Passer</span>
+                &amp; speel Metro Runner
+            </h1>
+
+            <p class="text-gray-300 text-base sm:text-lg max-w-2xl mb-10 leading-relaxed">
+                Oefen meetkunde op een digitaal assenstelsel of ruitjespapier, en sprint door de wiskunde-metro door de juiste antwoordpoorten te kiezen!
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <button onclick="appNav.openApp('passer')" class="fiowis-btn-primary px-8 py-4 rounded-2xl font-bold text-base text-white flex items-center gap-3 cursor-pointer">
+                    <span>Ga naar de app</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+
+                <button onclick="appNav.openApp('metro')" class="glass-card glass-card-interactive px-7 py-4 rounded-2xl font-semibold text-base text-gray-200 cursor-pointer">
+                    🚇 Speel Metro Runner
+                </button>
+            </div>
+
+            <div id="features" class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 w-full text-left">
+                <div class="glass-card glass-card-interactive p-6 rounded-2xl">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-xl mb-4">🧭</div>
+                    <h3 class="font-bold text-lg mb-2">Realistische Passer</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Versleep de naald naar elk coördinaat en draai aan het potlood om vloeiende cirkels en bogen te tekenen.
                     </p>
                 </div>
 
-                <!-- DE HOOFD KEUZEKAARTEN (4 KAARTEN INCLUSIEF VERBORGEN KUIKENTJE) -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-                    
-                    <!-- KNOP 1: EXTRA OPDRACHTEN -->
-                    <button onclick="navigateTo('opdrachten')" class="glass-card glass-card-interactive group relative rounded-3xl p-6 text-left flex flex-col justify-between min-h-[265px] overflow-hidden focus:outline-none focus:ring-2 focus:ring-fiowis-primary">
-                        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-fiowis-primary/15 blur-2xl group-hover:bg-fiowis-primary/30 transition-all"></div>
-                        <div class="space-y-4 relative z-10">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#7c5dfa] to-[#5B3DF5] flex items-center justify-center text-white text-2xl shadow-lg shadow-fiowis-primary/30 group-hover:scale-110 transition-transform duration-300">
-                                <i class="fa-solid fa-pen-ruler"></i>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-[#A78BFA] transition-colors">
-                                    Extra Opdrachten
-                                </h2>
-                                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
-                                    Oefen Algebra, Meetkunde en Breuken &amp; Procenten met directe stapsgewijze uitwerking.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="pt-4 mt-4 border-t border-white/10 flex items-center justify-between relative z-10">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">3 Categorieën</span>
-                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/10 group-hover:bg-fiowis-primary px-3.5 py-2 rounded-full transition-colors">
-                                Starten <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </span>
-                        </div>
-                    </button>
-
-                    <!-- KNOP 2: WISKUNDE TOOLS -->
-                    <button onclick="navigateTo('tools')" class="glass-card glass-card-interactive group relative rounded-3xl p-6 text-left flex flex-col justify-between min-h-[265px] overflow-hidden focus:outline-none focus:ring-2 focus:ring-fiowis-primary">
-                        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-indigo-500/15 blur-2xl group-hover:bg-indigo-500/30 transition-all"></div>
-                        <div class="space-y-4 relative z-10">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-indigo-500/30 group-hover:scale-110 transition-transform duration-300">
-                                <i class="fa-solid fa-compass-drafting"></i>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-indigo-300 transition-colors">
-                                    Wiskunde Tools
-                                </h2>
-                                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
-                                    Virtuele passer, geodriehoek, rekenmachine, grafiekenplotter, ABC-formule &amp; Pythagoras.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="pt-4 mt-4 border-t border-white/10 flex items-center justify-between relative z-10">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-400">6 Interactieve Tools</span>
-                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/10 group-hover:bg-indigo-600 px-3.5 py-2 rounded-full transition-colors">
-                                Openen <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </span>
-                        </div>
-                    </button>
-
-                    <!-- KNOP 3: GAMEN -->
-                    <button onclick="navigateTo('gamen')" class="glass-card glass-card-interactive group relative rounded-3xl p-6 text-left flex flex-col justify-between min-h-[265px] overflow-hidden focus:outline-none focus:ring-2 focus:ring-fiowis-primary">
-                        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-fuchsia-500/15 blur-2xl group-hover:bg-fuchsia-500/30 transition-all"></div>
-                        <div class="space-y-4 relative z-10">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-fuchsia-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-fuchsia-500/30 group-hover:scale-110 transition-transform duration-300">
-                                <i class="fa-solid fa-gamepad"></i>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-fuchsia-300 transition-colors">
-                                    Gamen
-                                </h2>
-                                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
-                                    Oefen hoofdstukken uit <strong>Getal &amp; Ruimte</strong>, haal 10 punten en speel <strong>Metro Runner</strong>!
-                                </p>
-                            </div>
-                        </div>
-                        <div class="pt-4 mt-4 border-t border-white/10 flex items-center justify-between relative z-10">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-fuchsia-400">Score: <span id="dash-game-points">0.00</span> / 10 pt</span>
-                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/10 group-hover:bg-fuchsia-600 px-3.5 py-2 rounded-full transition-colors">
-                                Spelen <i class="fa-solid fa-play text-[10px]"></i>
-                            </span>
-                        </div>
-                    </button>
-
-                    <!-- KNOP 4: 3D FIGUREN & FORMULES (MET VERBORGEN GEHEIM KUIKENTJE!) -->
-                    <div class="relative">
-                        <!-- Verborgen SVG-kuikentje dat subtiel boven de rechterbovenhoek uitpiept -->
-                        <button type="button" id="secretChickBtn" onclick="triggerSecretChick(event)" aria-label="Verborgen kuikentje" title="Piep?" class="absolute -top-4 right-4 z-0 w-10 h-10 flex items-center justify-center rounded-full focus:outline-none cursor-pointer opacity-85 hover:opacity-100 transition-opacity">
-                            <svg class="w-8 h-8 animate-chick-wobble drop-shadow-md" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="32" cy="40" r="15" fill="#FACC15"/>
-                                <circle cx="32" cy="24" r="12" fill="#FDE047"/>
-                                <path d="M30 12C29 9 32 8 33 11C35 9 37 10 35 13" stroke="#EAB308" stroke-width="2.2" stroke-linecap="round"/>
-                                <ellipse cx="20" cy="39" rx="4" ry="7" transform="rotate(-12 20 39)" fill="#EAB308"/>
-                                <circle cx="28" cy="22.5" r="2" fill="#1E293B" class="animate-chick-blink"/>
-                                <circle cx="36" cy="22.5" r="2" fill="#1E293B" class="animate-chick-blink"/>
-                                <ellipse cx="24.5" cy="25.5" rx="2.1" ry="1.2" fill="#FB7185" fill-opacity="0.65"/>
-                                <ellipse cx="39.5" cy="25.5" rx="2.1" ry="1.2" fill="#FB7185" fill-opacity="0.65"/>
-                                <polygon points="29.5,24.5 34.5,24.5 32,29" fill="#F97316"/>
-                            </svg>
-                        </button>
-
-                        <button onclick="navigateTo('3d')" class="w-full h-full glass-card glass-card-interactive group relative z-10 rounded-3xl p-6 text-left flex flex-col justify-between min-h-[265px] overflow-hidden focus:outline-none focus:ring-2 focus:ring-fiowis-primary">
-                            <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-sky-500/15 blur-2xl group-hover:bg-sky-500/30 transition-all"></div>
-                            <div class="space-y-4 relative z-10">
-                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-teal-500 flex items-center justify-center text-white text-2xl shadow-lg shadow-sky-500/30 group-hover:scale-110 transition-transform duration-300">
-                                    <i class="fa-solid fa-cube"></i>
-                                </div>
-                                <div class="space-y-1.5">
-                                    <h2 class="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-sky-300 transition-colors">
-                                        3D &amp; Formules
-                                    </h2>
-                                    <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
-                                        Draai 3D-ruimtefiguren in alle richtingen en bekijk overzichtelijke wiskundeformules.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="pt-4 mt-4 border-t border-white/10 flex items-center justify-between relative z-10">
-                                <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">3D &amp; Spiekbrief</span>
-                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/10 group-hover:bg-sky-600 px-3.5 py-2 rounded-full transition-colors">
-                                    Bekijken <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                                </span>
-                            </div>
-                        </button>
-                    </div>
+                <div class="glass-card glass-card-interactive p-6 rounded-2xl">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-xl mb-4">🚇</div>
+                    <h3 class="font-bold text-lg mb-2">Wiskunde Metro Runner</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Ren over 3 sporen, los wiskundevragen razendsnel op en stuur door de juiste poort voor een megastreak.
+                    </p>
                 </div>
 
-                <!-- PROMINENTE BALK: VRAAG DE AI WISKUNDE TUTOR -->
-                <div class="glass-card rounded-3xl p-6 sm:p-8 border border-fiowis-primary/35 bg-gradient-to-r from-[#131124]/90 via-[#17142B]/90 to-[#111118]/90 shadow-xl shadow-fiowis-primary/10">
-                    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-                        <div class="flex items-start sm:items-center gap-4">
-                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-fiowis-primary/20 border border-fiowis-primary/40 flex items-center justify-center text-indigo-300 text-xl sm:text-2xl shrink-0">
-                                <i class="fa-solid fa-robot"></i>
-                            </div>
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <h3 class="font-display text-lg sm:text-xl font-bold text-white">Kom je niet uit een wiskunde opdracht?</h3>
-                                    <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-fiowis-primary text-white">AI TUTOR</span>
-                                </div>
-                                <p class="text-gray-400 text-sm mt-1">
-                                    Typ hieronder jouw wiskundevraag en ontvang direct een heldere uitleg stap voor stap.
-                                </p>
-                            </div>
-                        </div>
-
-                        <form onsubmit="handleQuickAsk(event)" class="w-full lg:w-auto flex-1 max-w-xl flex flex-col sm:flex-row gap-2.5">
-                            <input type="text" id="dashboard-quick-input" placeholder="Bijv. Hoe los ik 3x - 7 = 14 op?" class="w-full bg-black/50 border border-white/15 focus:border-fiowis-primary rounded-2xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none transition-colors">
-                            <button type="submit" class="fiowis-btn-primary px-6 py-3 rounded-2xl text-sm font-bold text-white whitespace-nowrap flex items-center justify-center gap-2">
-                                <span>Vraag uitleg</span>
-                                <i class="fa-solid fa-paper-plane text-xs"></i>
-                            </button>
-                        </form>
-                    </div>
+                <div class="glass-card glass-card-interactive p-6 rounded-2xl">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-xl mb-4">📐</div>
+                    <h3 class="font-bold text-lg mb-2">Assenstelsel &amp; Rooster</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Wissel direct tussen x- en y-as, ruitjespapier, lijntjes of blanco met magnetische rooster-uitlijning.
+                    </p>
                 </div>
-            </section>
-
-            <!-- ========================================================= -->
-            <!-- 2. EXTRA OPDRACHTEN VIEW                                  -->
-            <!-- ========================================================= -->
-            <section id="view-opdrachten" class="hidden animate-slide-up max-w-4xl mx-auto space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Extra Opdrachten</h1>
-                        <p class="text-sm text-gray-400">Kies een categorie, vul je antwoord in en bekijk de uitwerking.</p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="toggleToolWidget('assenstelsel', 'practice-toolbox-mount')" class="btn-toggle-assenstelsel text-xs font-bold text-indigo-200 bg-fiowis-primary/30 hover:bg-fiowis-primary/50 border border-fiowis-primary/50 px-3.5 py-2 rounded-2xl transition-colors flex items-center gap-1.5">
-                            <i class="fa-solid fa-border-all"></i>
-                            <span>Assenstelsel</span>
-                        </button>
-                        <button type="button" onclick="toggleToolWidget('rekenmachine', 'practice-toolbox-mount')" class="btn-toggle-rekenmachine text-xs font-bold text-indigo-200 bg-fiowis-primary/30 hover:bg-fiowis-primary/50 border border-fiowis-primary/50 px-3.5 py-2 rounded-2xl transition-colors flex items-center gap-1.5">
-                            <i class="fa-solid fa-calculator"></i>
-                            <span>Rekenmachine</span>
-                        </button>
-                        <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-2xl text-sm">
-                            <i class="fa-solid fa-circle-check text-emerald-400"></i>
-                            <span class="text-gray-300">Goed:</span>
-                            <strong id="practice-score" class="text-white">0</strong>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Categorie knoppen -->
-                <div class="flex flex-wrap gap-2.5">
-                    <button onclick="setPracticeCategory('algebra')" id="cat-btn-algebra" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-fiowis-primary text-white transition-all">
-                        <i class="fa-solid fa-x mr-1.5"></i> Algebra
-                    </button>
-                    <button onclick="setPracticeCategory('meetkunde')" id="cat-btn-meetkunde" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">
-                        <i class="fa-solid fa-shapes mr-1.5"></i> Meetkunde
-                    </button>
-                    <button onclick="setPracticeCategory('breuken')" id="cat-btn-breuken" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">
-                        <i class="fa-solid fa-percent mr-1.5"></i> Breuken &amp; Procenten
-                    </button>
-                </div>
-
-                <div id="practice-toolbox-mount"></div>
-
-                <!-- Opdracht kaart -->
-                <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span id="practice-badge" class="px-3 py-1 rounded-full bg-fiowis-primary/20 border border-fiowis-primary/40 text-indigo-300 text-xs font-bold">
-                            Algebra • Opdracht 1/4
-                        </span>
-                        <button onclick="askTutorAboutCurrentPractice()" class="text-xs font-semibold text-indigo-300 hover:text-white flex items-center gap-1.5 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-full transition-colors">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> Vraag AI om hulp bij deze som
-                        </button>
-                    </div>
-
-                    <div class="space-y-2">
-                        <h2 id="practice-question" class="font-display text-xl sm:text-2xl font-bold text-white">
-                            Los op: 4x + 6 = 26
-                        </h2>
-                        <p id="practice-hint" class="text-xs sm:text-sm text-gray-400">
-                            Tip: Haal eerst 6 van beide kanten af.
-                        </p>
-                    </div>
-
-                    <form onsubmit="checkPracticeAnswer(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                        <div class="flex items-center bg-black/50 border border-white/15 focus-within:border-fiowis-primary rounded-2xl px-4 py-3 flex-1">
-                            <span id="practice-prefix" class="text-gray-400 font-mono text-sm mr-2 select-none">x =</span>
-                            <input type="text" id="practice-input" placeholder="Jouw antwoord..." class="bg-transparent w-full text-white font-semibold focus:outline-none text-base">
-                        </div>
-                        <button type="submit" class="fiowis-btn-primary px-7 py-3.5 rounded-2xl font-bold text-sm text-white">
-                            Controleer
-                        </button>
-                        <button type="button" onclick="nextPracticeQuestion()" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 font-bold text-sm text-white transition-colors">
-                            Volgende <i class="fa-solid fa-arrow-right ml-1"></i>
-                        </button>
-                    </form>
-
-                    <!-- Feedback & Stapsgewijze Uitleg -->
-                    <div id="practice-feedback" class="hidden rounded-2xl p-5 border space-y-3 animate-fade-in">
-                        <div class="flex items-center gap-3">
-                            <div id="feedback-icon" class="w-8 h-8 rounded-full flex items-center justify-center text-sm"></div>
-                            <h3 id="feedback-title" class="font-bold text-base"></h3>
-                        </div>
-                        <div id="feedback-steps" class="text-sm text-gray-300 space-y-1.5 pl-11 selectable-text"></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ========================================================= -->
-            <!-- 3. WISKUNDE TOOLS VIEW (INCL. UITGEBREIDE PASSER & GEO)   -->
-            <!-- ========================================================= -->
-            <section id="view-tools" class="hidden animate-slide-up max-w-6xl mx-auto space-y-6">
-                <div>
-                    <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Wiskunde Tools</h1>
-                    <p class="text-sm text-gray-400">Kies een gereedschap: teken met de passer of geodriehoek, plot grafieken of reken formules uit.</p>
-                </div>
-
-                <!-- Tool Tabs -->
-                <div class="flex flex-wrap gap-2.5">
-                    <button type="button" onclick="toggleToolWidget('assenstelsel', 'tools-view-toolbox-mount')" class="btn-toggle-assenstelsel px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all flex items-center gap-1.5">
-                        <i class="fa-solid fa-border-all"></i> Assenstelsel (Geo &amp; Passer)
-                    </button>
-                    <button type="button" onclick="toggleToolWidget('rekenmachine', 'tools-view-toolbox-mount')" class="btn-toggle-rekenmachine px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all flex items-center gap-1.5">
-                        <i class="fa-solid fa-calculator"></i> Rekenmachine
-                    </button>
-                    <button onclick="switchTool('passer')" id="tool-tab-passer" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-fiowis-primary text-white transition-all">
-                        <i class="fa-solid fa-compass mr-1.5"></i> Virtuele Passer
-                    </button>
-                    <button onclick="switchTool('graph')" id="tool-tab-graph" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">
-                        <i class="fa-solid fa-chart-line mr-1.5"></i> Grafiekenplotter f(x)
-                    </button>
-                    <button onclick="switchTool('abc')" id="tool-tab-abc" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">
-                        <i class="fa-solid fa-square-root-variable mr-1.5"></i> ABC-Formule
-                    </button>
-                    <button onclick="switchTool('pythagoras')" id="tool-tab-pythagoras" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">
-                        <i class="fa-solid fa-play -rotate-90 mr-1.5"></i> Pythagoras
-                    </button>
-                </div>
-
-                <div id="tools-view-toolbox-mount"></div>
-
-                <!-- TOOL 0: UITGEBREIDE VIRTUELE PASSER OP ASSENSTELSEL -->
-                <div id="tool-panel-passer" class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row gap-6">
-                    <div class="flex-1 bg-[#0B0B12] rounded-2xl border border-white/10 flex flex-col overflow-hidden relative min-h-[440px]">
-                        <div class="p-3 bg-white/[0.03] border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <span id="passerStatusBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-semibold">
-                                <i class="fa-solid fa-hand-pointer mr-1.5"></i> Klik op het assenstelsel om de passer te verankeren!
-                            </span>
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                <div class="flex items-center bg-white/10 rounded-lg p-0.5 space-x-1">
-                                    <button type="button" onclick="changePasserZoom(-0.1)" class="px-2 py-1 hover:bg-white/10 rounded font-bold text-white"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
-                                    <span id="passerZoomDisplay" class="px-1.5 font-mono font-semibold text-gray-200">100%</span>
-                                    <button type="button" onclick="changePasserZoom(0.1)" class="px-2 py-1 hover:bg-white/10 rounded font-bold text-white"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-                                    <button type="button" onclick="resetPasserZoom()" class="px-2 py-1 hover:bg-white/10 rounded text-gray-300"><i class="fa-solid fa-rotate-left"></i></button>
-                                </div>
-                                <button type="button" onclick="unanchorCompass()" id="unanchorBtn" class="px-2.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-black rounded-lg font-bold transition hidden">
-                                    Verplaats
-                                </button>
-                                <button type="button" onclick="clearCompassCanvas()" class="px-2.5 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 rounded-lg font-semibold">
-                                    Wis
-                                </button>
-                                <button type="button" onclick="autoDrawFullCircle()" class="px-3 py-1.5 fiowis-btn-primary text-white rounded-lg font-bold">
-                                    Teken Cirkel
-                                </button>
-                            </div>
-                        </div>
-                        <div class="flex-1 relative w-full h-full overflow-hidden" id="canvasContainer">
-                            <canvas id="compassCanvas" class="w-full h-full absolute inset-0 cursor-crosshair"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="w-full lg:w-72 bg-black/40 rounded-2xl border border-white/10 p-5 space-y-4">
-                        <h2 class="font-display font-bold text-base text-white border-b border-white/10 pb-2.5">
-                            <i class="fa-solid fa-compass text-sky-400 mr-2"></i>Passer Instellingen
-                        </h2>
-                        <div class="bg-sky-500/10 rounded-xl p-3 border border-sky-400/25 text-xs flex items-center justify-between">
-                            <span class="text-sky-300 font-semibold">Middelpunt (x, y):</span>
-                            <span id="needleCoordDisplay" class="font-mono font-bold text-white">(0.0, 0.0)</span>
-                        </div>
-                        <div>
-                            <div class="flex justify-between items-center text-xs mb-1.5 font-medium">
-                                <label class="text-gray-300">Straal (r):</label>
-                                <div class="flex items-center space-x-1">
-                                    <input type="number" id="compassRadiusInput" min="0.5" max="20" step="0.1" value="4.0" oninput="updateCompassRadiusCm(this.value)" class="w-16 px-2 py-1 text-xs font-bold text-sky-300 bg-black/60 border border-white/15 rounded-lg text-right font-mono">
-                                    <span class="text-gray-400">cm</span>
-                                </div>
-                            </div>
-                            <input type="range" id="compassRadius" min="15" max="450" value="120" oninput="updateCompassRadius(this.value)" class="w-full accent-sky-400 cursor-pointer">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-gray-300 mb-2">Kleur:</label>
-                            <div class="flex space-x-2">
-                                <button type="button" onclick="setCompassColor('#38bdf8')" class="w-7 h-7 rounded-full bg-sky-400 border border-white/40"></button>
-                                <button type="button" onclick="setCompassColor('#fb7185')" class="w-7 h-7 rounded-full bg-rose-400 border border-white/40"></button>
-                                <button type="button" onclick="setCompassColor('#34d399')" class="w-7 h-7 rounded-full bg-emerald-400 border border-white/40"></button>
-                                <button type="button" onclick="setCompassColor('#fbbf24')" class="w-7 h-7 rounded-full bg-amber-400 border border-white/40"></button>
-                                <button type="button" onclick="setCompassColor('#a78bfa')" class="w-7 h-7 rounded-full bg-purple-400 border border-white/40"></button>
-                            </div>
-                        </div>
-                        <div class="bg-white/[0.03] rounded-xl p-3.5 border border-white/10 space-y-1.5 text-xs">
-                            <div class="flex justify-between"><span class="text-gray-400">Omtrek (2πr):</span><span id="calcPerimeter" class="font-mono font-bold text-white">25.1 cm</span></div>
-                            <div class="flex justify-between"><span class="text-gray-400">Oppervlakte (πr²):</span><span id="calcArea" class="font-mono font-bold text-white">50.3 cm²</span></div>
-                            <div class="flex justify-between"><span class="text-gray-400">Hoek:</span><span id="calcAngle" class="font-mono font-bold text-sky-400">0°</span></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TOOL 1: GRAFIEKENPLOTTER -->
-                <div id="tool-panel-graph" class="hidden glass-card rounded-3xl p-6 sm:p-8 space-y-5">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="flex items-center gap-2 flex-1">
-                            <span class="font-mono text-indigo-300 font-bold text-sm">f(x) =</span>
-                            <input type="text" id="graph-formula" value="0.5*x^2 - 3" oninput="drawGraph()" class="flex-1 bg-black/50 border border-white/15 focus:border-fiowis-primary rounded-xl px-3.5 py-2 text-white font-mono text-sm focus:outline-none">
-                        </div>
-                        <div class="flex flex-wrap gap-1.5">
-                            <button onclick="setGraphPreset('2*x + 1')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-mono text-gray-300">2x + 1</button>
-                            <button onclick="setGraphPreset('0.5*x^2 - 3')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-mono text-gray-300">0,5x² − 3</button>
-                            <button onclick="setGraphPreset('sin(x) * 3')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-mono text-gray-300">3·sin(x)</button>
-                        </div>
-                    </div>
-                    <p id="graph-error" class="hidden text-xs text-amber-400"></p>
-                    <div class="w-full h-72 sm:h-96 bg-[#0B0B12] rounded-2xl border border-white/10 overflow-hidden relative">
-                        <canvas id="graph-canvas" class="w-full h-full block"></canvas>
-                    </div>
-                </div>
-
-                <!-- TOOL 2: ABC-FORMULE -->
-                <div id="tool-panel-abc" class="hidden glass-card rounded-3xl p-6 sm:p-8 space-y-6">
-                    <div>
-                        <h2 class="font-display text-xl font-bold text-white">Kwadratische vergelijking oplossen: ax² + bx + c = 0</h2>
-                        <p class="text-xs text-gray-400 mt-1">Vul de waarden van a, b en c in om de discriminant en snijpunten met de x-as te berekenen.</p>
-                    </div>
-                    <div class="grid grid-cols-3 gap-4 max-w-md">
-                        <div>
-                            <label class="block text-xs text-gray-400 mb-1">Waarde a</label>
-                            <input type="number" id="abc-a" value="1" oninput="solveABC()" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2.5 text-white font-mono">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-gray-400 mb-1">Waarde b</label>
-                            <input type="number" id="abc-b" value="-5" oninput="solveABC()" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2.5 text-white font-mono">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-gray-400 mb-1">Waarde c</label>
-                            <input type="number" id="abc-c" value="6" oninput="solveABC()" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2.5 text-white font-mono">
-                        </div>
-                    </div>
-                    <div id="abc-result" class="bg-black/40 border border-white/10 rounded-2xl p-5 space-y-1.5 selectable-text"></div>
-                </div>
-
-                <!-- TOOL 3: STELLING VAN PYTHAGORAS -->
-                <div id="tool-panel-pythagoras" class="hidden glass-card rounded-3xl p-6 sm:p-8 space-y-6">
-                    <div>
-                        <h2 class="font-display text-xl font-bold text-white">Stelling van Pythagoras: a² + b² = c²</h2>
-                        <p class="text-xs text-gray-400 mt-1">Vul twee zijden in en laat het derde vakje leeg om de onbekende zijde te berekenen.</p>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl">
-                        <div>
-                            <label class="block text-xs text-gray-400 mb-1">Rechthoekszijde a</label>
-                            <input type="number" id="pyth-a" value="6" oninput="solvePythagoras()" placeholder="Leeg laten" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2.5 text-white font-mono">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-gray-400 mb-1">Rechthoekszijde b</label>
-                            <input type="number" id="pyth-b" value="8" oninput="solvePythagoras()" placeholder="Leeg laten" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2.5 text-white font-mono">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-gray-400 mb-1">Schuine zijde c</label>
-                            <input type="number" id="pyth-c" value="" oninput="solvePythagoras()" placeholder="Leeg laten" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2.5 text-white font-mono">
-                        </div>
-                    </div>
-                    <div id="pyth-result" class="bg-black/40 border border-white/10 rounded-2xl p-5 space-y-1.5 selectable-text"></div>
-                </div>
-            </section>
-
-            <!-- ========================================================= -->
-            <!-- 4. 3D FIGUREN & FORMULE SPIEKBRIEF VIEW                   -->
-            <!-- ========================================================= -->
-            <section id="view-3d" class="hidden animate-slide-up max-w-6xl mx-auto space-y-8">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-white">3D Figuren &amp; Formule Overzicht</h1>
-                        <p class="text-sm text-gray-400">Draai 3D-ruimtefiguren met je muis of vinger en bereken direct inhoud en oppervlakte.</p>
-                    </div>
-                </div>
-
-                <!-- 3D Viewer Card -->
-                <div class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row gap-6">
-                    <div class="flex-1 bg-[#0B0B14] rounded-2xl border border-white/10 flex flex-col overflow-hidden min-h-[420px]">
-                        <div class="p-3 bg-white/[0.03] border-b border-white/10 flex flex-wrap justify-between items-center gap-2 text-xs">
-                            <span class="text-gray-300 font-medium flex items-center gap-2">
-                                <i class="fa-solid fa-cube text-indigo-400"></i>
-                                <span>Sleep om te draaien • Scroll/pinch om te zoomen</span>
-                            </span>
-                            <div class="flex items-center gap-2">
-                                <button type="button" onclick="toggle3DWireframe()" id="wireframeBtn" class="px-3 py-1.5 bg-white/10 hover:bg-white/15 rounded-xl text-xs font-semibold text-white">Wireframe: UIT</button>
-                                <button type="button" onclick="reset3DCamera()" class="px-3 py-1.5 fiowis-btn-primary rounded-xl text-xs font-semibold text-white">Reset View</button>
-                            </div>
-                        </div>
-                        <div id="threeContainer" class="flex-1 w-full h-full relative cursor-grab active:cursor-grabbing min-h-[380px]"></div>
-                    </div>
-
-                    <div class="w-full lg:w-80 bg-black/40 rounded-2xl border border-white/10 p-5 space-y-5">
-                        <h2 class="font-display font-bold text-base text-white border-b border-white/10 pb-3">
-                            <i class="fa-solid fa-sliders text-indigo-400 mr-2"></i>3D Figuur Instellingen
-                        </h2>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Kies Ruimtefiguur:</label>
-                            <select id="shape3DSelect" onchange="change3DShape(this.value)" class="w-full bg-[#12121B] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fiowis-primary">
-                                <option value="cube">Kubus / Balk</option>
-                                <option value="cylinder">Cilinder</option>
-                                <option value="sphere">Bol (Sfeer)</option>
-                                <option value="cone">Kegel</option>
-                                <option value="pyramid">Piramide</option>
-                            </select>
-                        </div>
-
-                        <div class="space-y-4">
-                            <div>
-                                <div class="flex justify-between text-xs font-medium mb-1">
-                                    <span id="param1Label" class="text-gray-400">Breedte / Diepte (b):</span>
-                                    <span id="param1Val" class="text-indigo-300 font-bold">4.0 cm</span>
-                                </div>
-                                <input type="range" id="param1Slider" min="1" max="10" step="0.5" value="4" oninput="update3DShapeParams()" class="w-full accent-indigo-500 cursor-pointer">
-                            </div>
-
-                            <div id="param2Container">
-                                <div class="flex justify-between text-xs font-medium mb-1">
-                                    <span class="text-gray-400">Hoogte (h):</span>
-                                    <span id="param2Val" class="text-indigo-300 font-bold">4.0 cm</span>
-                                </div>
-                                <input type="range" id="param2Slider" min="1" max="10" step="0.5" value="4" oninput="update3DShapeParams()" class="w-full accent-indigo-500 cursor-pointer">
-                            </div>
-                        </div>
-
-                        <div class="bg-indigo-500/10 rounded-2xl p-4 border border-indigo-400/25 space-y-2 text-xs">
-                            <div class="font-bold text-indigo-300 mb-1">Live 3D Berekeningen:</div>
-                            <div class="flex justify-between">
-                                <span class="text-gray-400">Inhoud (Volume):</span>
-                                <span id="shape3DVolume" class="font-mono font-bold text-white">64.00 cm³</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-gray-400">Totale Oppervlakte:</span>
-                                <span id="shape3DArea" class="font-mono font-bold text-white">96.00 cm²</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Formule Kaarten Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 selectable-text">
-                    <div class="glass-card rounded-2xl p-5 space-y-3">
-                        <div class="flex items-center gap-2.5 text-sky-400 font-bold text-base border-b border-white/10 pb-2.5">
-                            <i class="fa-regular fa-circle"></i><span>Cirkel</span>
-                        </div>
-                        <p class="text-xs text-gray-300"><strong>Omtrek:</strong> <code class="text-sky-300">2 · π · r</code> (of <code class="text-sky-300">π · d</code>)</p>
-                        <p class="text-xs text-gray-300"><strong>Oppervlakte:</strong> <code class="text-sky-300">π · r²</code></p>
-                        <div class="bg-black/40 p-2.5 rounded-xl text-[11px] text-gray-400">Voorbeeld (r = 5 cm): Omtrek ≈ 31,4 cm • Opp ≈ 78,5 cm²</div>
-                    </div>
-
-                    <div class="glass-card rounded-2xl p-5 space-y-3">
-                        <div class="flex items-center gap-2.5 text-emerald-400 font-bold text-base border-b border-white/10 pb-2.5">
-                            <i class="fa-solid fa-play -rotate-90"></i><span>Driehoek &amp; Pythagoras</span>
-                        </div>
-                        <p class="text-xs text-gray-300"><strong>Oppervlakte:</strong> <code class="text-emerald-300">0,5 · zijde · hoogte</code></p>
-                        <p class="text-xs text-gray-300"><strong>Pythagoras:</strong> <code class="text-emerald-300">a² + b² = c²</code></p>
-                        <div class="bg-black/40 p-2.5 rounded-xl text-[11px] text-gray-400">Voorbeeld: 3² + 4² = 25 → c = √25 = 5 cm</div>
-                    </div>
-
-                    <div class="glass-card rounded-2xl p-5 space-y-3">
-                        <div class="flex items-center gap-2.5 text-indigo-400 font-bold text-base border-b border-white/10 pb-2.5">
-                            <i class="fa-solid fa-cube"></i><span>Balk, Kubus &amp; Cilinder</span>
-                        </div>
-                        <p class="text-xs text-gray-300"><strong>Inhoud Balk:</strong> <code class="text-indigo-300">lengte · breedte · hoogte</code></p>
-                        <p class="text-xs text-gray-300"><strong>Inhoud Cilinder:</strong> <code class="text-indigo-300">π · r² · h</code></p>
-                        <div class="bg-black/40 p-2.5 rounded-xl text-[11px] text-gray-400">Voorbeeld (r = 3, h = 10): 3,14 · 9 · 10 ≈ 282,6 cm³</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ========================================================= -->
-            <!-- 5. GAMEN VIEW (GETAL & RUIMTE + METRO RUNNER)             -->
-            <!-- ========================================================= -->
-            <section id="view-gamen" class="hidden animate-slide-up space-y-6">
-                
-                <!-- BOVENSTE VOORTGANGSBALK: DOEL 10 PUNTEN & METRO RUNNER UNLOCK -->
-                <div class="max-w-4xl mx-auto glass-card rounded-3xl p-5 sm:p-6 border border-fuchsia-500/30 bg-gradient-to-r from-[#141026]/90 to-[#1A1128]/90">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        <div class="space-y-1.5 flex-1">
-                            <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
-                                <span class="text-fuchsia-300 flex items-center gap-2">
-                                    <i class="fa-solid fa-star text-amber-400"></i>
-                                    Voortgang naar Metro Runner
-                                </span>
-                                <span id="points-progress-text" class="text-white font-mono">0.00 / 10.00 punten</span>
-                            </div>
-                            <div class="w-full h-3.5 bg-black/60 rounded-full overflow-hidden border border-white/10 p-0.5">
-                                <div id="points-progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#7c5dfa] via-fuchsia-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
-                            </div>
-                            <p class="text-[11px] text-gray-400">
-                                Verdien tot <strong>2,00 punten</strong> per som. Bij <strong>10,00 punten of meer</strong> speel je <strong>Fiowis Metro Runner</strong> vrij!
-                            </p>
-                        </div>
-
-                        <div class="shrink-0">
-                            <button id="unlock-subway-btn" onclick="openSubwayGame()" disabled class="w-full md:w-auto px-5 py-3.5 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-2.5 transition-all bg-white/5 text-gray-500 border border-white/10 cursor-not-allowed">
-                                <i id="unlock-subway-icon" class="fa-solid fa-lock"></i>
-                                <span id="unlock-subway-label">Metro Runner (nog 10.00 pt)</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- DEEL A: WISKUNDE UITDAGING -->
-                <div id="math-challenge-wrapper" class="max-w-4xl mx-auto glass-card rounded-3xl p-6 sm:p-10 text-center space-y-6 relative overflow-hidden">
-                    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-48 bg-fiowis-primary/20 blur-3xl pointer-events-none"></div>
-
-                    <!-- Startscherm: Hoofdstuk kiezen -->
-                    <div id="game-start-screen" class="space-y-6 relative z-10 py-2">
-                        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#7c5dfa] to-fuchsia-600 flex items-center justify-center text-3xl text-white shadow-xl shadow-fiowis-primary/30">
-                            <i class="fa-solid fa-book-open"></i>
-                        </div>
-                        <div class="space-y-2">
-                            <span class="inline-block px-3 py-1 rounded-full bg-fiowis-primary/20 border border-fiowis-primary/40 text-indigo-300 text-xs font-bold">
-                                Getal &amp; Ruimte • 2 vmbo-t/havo deel 1 (13e editie)
-                            </span>
-                            <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-white">Kies eerst een hoofdstuk</h1>
-                            <p class="text-gray-400 text-sm sm:text-base max-w-xl mx-auto">
-                                Selecteer waar je mee wilt oefenen. Bij <strong>10,00 punten</strong> speel je <strong>Metro Runner</strong> vrij!
-                            </p>
-                        </div>
-
-                        <div id="chapter-select-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-left pt-2">
-                            <button type="button" onclick="selectGameChapter('h1_havo')" class="group p-4 sm:p-5 rounded-2xl bg-white/[0.04] hover:bg-fiowis-primary/20 border border-white/10 hover:border-fiowis-primary transition-all flex flex-col justify-between gap-3">
-                                <div class="space-y-1.5">
-                                    <div class="flex items-center justify-between">
-                                        <span class="px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">H1 [HAVO]</span>
-                                        <i class="fa-solid fa-arrow-right text-xs text-gray-500 group-hover:text-white group-hover:translate-x-1 transition-all"></i>
-                                    </div>
-                                    <h3 class="font-display text-base sm:text-lg font-bold text-white">Rekenen met letters</h3>
-                                    <p class="text-xs text-gray-400 leading-relaxed">Haakjes wegwerken, breuken met letters, machten herleiden &amp; wetenschappelijke notatie.</p>
-                                </div>
-                            </button>
-
-                            <button type="button" onclick="selectGameChapter('h1_vmbo')" class="group p-4 sm:p-5 rounded-2xl bg-white/[0.04] hover:bg-fiowis-primary/20 border border-white/10 hover:border-fiowis-primary transition-all flex flex-col justify-between gap-3">
-                                <div class="space-y-1.5">
-                                    <div class="flex items-center justify-between">
-                                        <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">H1 [VMBO-T]</span>
-                                        <i class="fa-solid fa-arrow-right text-xs text-gray-500 group-hover:text-white group-hover:translate-x-1 transition-all"></i>
-                                    </div>
-                                    <h3 class="font-display text-base sm:text-lg font-bold text-white">Vlakke figuren</h3>
-                                    <p class="text-xs text-gray-400 leading-relaxed">Namen &amp; eigenschappen van vierhoeken, hoekensom driehoek (180°) &amp; vierhoek (360°).</p>
-                                </div>
-                            </button>
-
-                            <button type="button" onclick="selectGameChapter('h2')" class="group p-4 sm:p-5 rounded-2xl bg-white/[0.04] hover:bg-fiowis-primary/20 border border-white/10 hover:border-fiowis-primary transition-all flex flex-col justify-between gap-3">
-                                <div class="space-y-1.5">
-                                    <div class="flex items-center justify-between">
-                                        <span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[11px] font-bold">Hoofdstuk 2</span>
-                                        <i class="fa-solid fa-arrow-right text-xs text-gray-500 group-hover:text-white group-hover:translate-x-1 transition-all"></i>
-                                    </div>
-                                    <h3 class="font-display text-base sm:text-lg font-bold text-white">Oppervlakte en afstand</h3>
-                                    <p class="text-xs text-gray-400 leading-relaxed">Oppervlakte driehoek, parallellogram, vierhoeken, balk/kubus &amp; afstanden tot cirkels.</p>
-                                </div>
-                            </button>
-
-                            <button type="button" onclick="selectGameChapter('h3')" class="group p-4 sm:p-5 rounded-2xl bg-white/[0.04] hover:bg-fiowis-primary/20 border border-white/10 hover:border-fiowis-primary transition-all flex flex-col justify-between gap-3">
-                                <div class="space-y-1.5">
-                                    <div class="flex items-center justify-between">
-                                        <span class="px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 text-[11px] font-bold">Hoofdstuk 3</span>
-                                        <i class="fa-solid fa-arrow-right text-xs text-gray-500 group-hover:text-white group-hover:translate-x-1 transition-all"></i>
-                                    </div>
-                                    <h3 class="font-display text-base sm:text-lg font-bold text-white">Formules en vergelijkingen</h3>
-                                    <p class="text-xs text-gray-400 leading-relaxed">Snijpunten van grafieken, balansmethode, vergelijkingen met haakjes &amp; lineaire formules.</p>
-                                </div>
-                            </button>
-
-                            <button type="button" onclick="selectGameChapter('h4')" class="group p-4 sm:p-5 rounded-2xl bg-white/[0.04] hover:bg-fiowis-primary/20 border border-white/10 hover:border-fiowis-primary transition-all flex flex-col justify-between gap-3 sm:col-span-2 lg:col-span-2">
-                                <div class="space-y-1.5">
-                                    <div class="flex items-center justify-between">
-                                        <span class="px-2.5 py-0.5 rounded-md bg-fuchsia-500/20 text-fuchsia-300 text-[11px] font-bold">Hoofdstuk 4</span>
-                                        <i class="fa-solid fa-arrow-right text-xs text-gray-500 group-hover:text-white group-hover:translate-x-1 transition-all"></i>
-                                    </div>
-                                    <h3 class="font-display text-base sm:text-lg font-bold text-white">Statistiek</h3>
-                                    <p class="text-xs text-gray-400 leading-relaxed">Nieuwe prijs met korting/btw, toename &amp; afname in procenten, cirkeldiagrammen, gemiddelde, mediaan en modus.</p>
-                                </div>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Actieve Wiskunde Challenge -->
-                    <div id="game-play-screen" class="hidden space-y-6 relative z-10">
-                        <div class="flex flex-wrap items-center justify-between gap-2 bg-fiowis-primary/15 border border-fiowis-primary/35 px-4 py-2.5 rounded-2xl text-left">
-                            <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-indigo-200">
-                                <i class="fa-solid fa-book text-fiowis-primary"></i>
-                                <span id="active-chapter-title">H1 [HAVO]: Rekenen met letters</span>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="toggleToolWidget('assenstelsel', 'game-toolbox-mount')" class="btn-toggle-assenstelsel text-xs font-bold text-indigo-200 bg-fiowis-primary/30 hover:bg-fiowis-primary/50 border border-fiowis-primary/50 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5">
-                                    <i class="fa-solid fa-border-all"></i>
-                                    <span>Assenstelsel</span>
-                                </button>
-                                <button type="button" onclick="toggleToolWidget('rekenmachine', 'game-toolbox-mount')" class="btn-toggle-rekenmachine text-xs font-bold text-indigo-200 bg-fiowis-primary/30 hover:bg-fiowis-primary/50 border border-fiowis-primary/50 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5">
-                                    <i class="fa-solid fa-calculator"></i>
-                                    <span>Rekenmachine</span>
-                                </button>
-                                <button type="button" onclick="openChapterSelection()" class="text-xs font-bold text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5">
-                                    <i class="fa-solid fa-repeat"></i> Ander hoofdstuk
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- GEDEELDE TOOLBOX (ASSENSTELSEL MET GEREEDSCHAPSBAK + REKENMACHINE) -->
-                        <div id="game-toolbox-mount">
-                            <div id="shared-tools-container" class="hidden space-y-4 text-left">
-                                
-                                <!-- 1. ASSENSTELSEL MET GEREEDSCHAPSBAK -->
-                                <div id="widget-assenstelsel" class="hidden bg-[#0B0B14]/95 border border-fiowis-primary/40 rounded-3xl p-4 sm:p-5 space-y-3.5 shadow-2xl">
-                                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-                                        <div class="flex items-center gap-2">
-                                            <span class="w-8 h-8 rounded-xl bg-fiowis-primary/20 border border-fiowis-primary/40 flex items-center justify-center text-indigo-300 text-sm">
-                                                <i class="fa-solid fa-border-all"></i>
-                                            </span>
-                                            <div>
-                                                <h3 class="font-display text-sm sm:text-base font-bold text-white">Assenstelsel &amp; Tekengereedschap</h3>
-                                                <p class="text-[11px] text-gray-400">Sleep de geodriehoek of passer uit de zijbak naar het assenstelsel.</p>
-                                            </div>
-                                        </div>
-                                        <button type="button" onclick="closeToolWidget('assenstelsel')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-gray-200">
-                                            <i class="fa-solid fa-xmark mr-1"></i> Sluiten
-                                        </button>
-                                    </div>
-
-                                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
-                                        <!-- Zijbak -->
-                                        <div class="md:col-span-3 bg-black/55 border border-white/10 rounded-2xl p-3 flex flex-col justify-between gap-3">
-                                            <div class="space-y-2.5">
-                                                <span class="block text-[11px] font-bold uppercase tracking-wider text-indigo-300">Gereedschapsbak</span>
-
-                                                <button type="button" onclick="activatePencilTool()" id="tray-btn-pencil" class="w-full p-2.5 rounded-xl border border-white/10 bg-white/5 hover:bg-fiowis-primary/25 text-left transition-all flex items-center gap-2.5">
-                                                    <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0">
-                                                        <i class="fa-solid fa-pencil"></i>
-                                                    </span>
-                                                    <div>
-                                                        <div class="text-xs font-bold text-white">Potlood</div>
-                                                        <div class="text-[10px] text-gray-400 leading-tight">Teken vrij of langs de geo</div>
-                                                    </div>
-                                                </button>
-
-                                                <div id="tray-item-geo" onpointerdown="startDragFromTray(event, 'geo')" class="w-full p-2.5 rounded-xl border border-amber-400/35 bg-amber-500/10 hover:bg-amber-500/20 cursor-grab active:cursor-grabbing select-none transition-all flex items-center gap-2.5">
-                                                    <span class="w-8 h-8 rounded-lg bg-amber-500/25 text-amber-300 flex items-center justify-center shrink-0">
-                                                        <i class="fa-solid fa-play -rotate-90"></i>
-                                                    </span>
-                                                    <div class="min-w-0">
-                                                        <div class="text-xs font-bold text-amber-200 flex items-center gap-1">
-                                                            <span>Geodriehoek</span>
-                                                            <i class="fa-solid fa-up-down-left-right text-[10px] opacity-75"></i>
-                                                        </div>
-                                                        <div id="tray-geo-status" class="text-[10px] text-amber-300/80 leading-tight">Sleep op het assenstelsel</div>
-                                                    </div>
-                                                </div>
-
-                                                <div id="tray-item-compass" onpointerdown="startDragFromTray(event, 'compass')" class="w-full p-2.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 hover:bg-emerald-500/20 cursor-grab active:cursor-grabbing select-none transition-all flex items-center gap-2.5">
-                                                    <span class="w-8 h-8 rounded-lg bg-emerald-500/25 text-emerald-300 flex items-center justify-center shrink-0">
-                                                        <i class="fa-solid fa-compass"></i>
-                                                    </span>
-                                                    <div class="min-w-0">
-                                                        <div class="text-xs font-bold text-emerald-200 flex items-center gap-1">
-                                                            <span>Passer</span>
-                                                            <i class="fa-solid fa-up-down-left-right text-[10px] opacity-75"></i>
-                                                        </div>
-                                                        <div id="tray-compass-status" class="text-[10px] text-emerald-300/80 leading-tight">Sleep op het assenstelsel</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="space-y-1.5 pt-2 border-t border-white/10">
-                                                <button type="button" onclick="returnToolsToTray()" class="w-full py-2 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-[11px] font-bold text-gray-300 flex items-center justify-center gap-1.5">
-                                                    <i class="fa-solid fa-box-archive"></i> Terug in bak leggen
-                                                </button>
-                                                <button type="button" onclick="clearToolboxCanvas()" class="w-full py-2 px-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-[11px] font-bold text-rose-300 flex items-center justify-center gap-1.5">
-                                                    <i class="fa-solid fa-trash-can"></i> Tekening wissen
-                                                </button>
-                                            </div>
-                                        </div>
-
-                                        <!-- Assenstelsel Canvas -->
-                                        <div class="md:col-span-9 space-y-2.5">
-                                            <div class="flex flex-wrap items-center justify-between gap-3 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/10 text-xs">
-                                                <div id="geo-controls-bar" class="hidden flex items-center gap-2 flex-1 min-w-[180px]">
-                                                    <span class="text-amber-300 font-semibold whitespace-nowrap"><i class="fa-solid fa-rotate mr-1"></i>Draai Geo:</span>
-                                                    <input type="range" id="geo-angle-slider" min="-180" max="180" value="0" oninput="updateToolboxGeoAngle(this.value)" class="w-full accent-amber-400 cursor-pointer">
-                                                    <span id="geo-angle-value" class="font-mono text-white w-10 text-right">0°</span>
-                                                </div>
-                                                <div id="compass-info-bar" class="text-indigo-300 font-medium">
-                                                    Sleep de geodriehoek of passer uit de zijbak naar het assenstelsel.
-                                                </div>
-                                            </div>
-
-                                            <div class="relative w-full h-80 sm:h-96 bg-[#08080F] rounded-2xl border border-white/15 overflow-hidden touch-none">
-                                                <canvas id="game-toolbox-canvas" class="w-full h-full block cursor-crosshair"></canvas>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 2. REKENMACHINE -->
-                                <div id="widget-rekenmachine" class="hidden max-w-sm mx-auto bg-[#0B0B14]/95 border border-fiowis-primary/40 rounded-3xl p-4 space-y-3 shadow-2xl">
-                                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-                                        <span class="text-xs sm:text-sm font-bold text-indigo-300 flex items-center gap-1.5">
-                                            <i class="fa-solid fa-calculator"></i> Rekenmachine
-                                        </span>
-                                        <div class="flex items-center gap-2">
-                                            <span id="calc-history" class="text-[11px] font-mono text-gray-500 truncate max-w-[130px]"></span>
-                                            <button type="button" onclick="closeToolWidget('rekenmachine')" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-gray-200 flex items-center justify-center">
-                                                <i class="fa-solid fa-xmark"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                    <input type="text" id="game-calc-display" readonly value="0" class="w-full bg-[#090910] border border-white/15 rounded-xl px-3.5 py-3 text-right font-mono text-xl font-bold text-white focus:outline-none">
-
-                                    <div class="grid grid-cols-4 gap-1.5 font-mono text-xs sm:text-sm font-bold">
-                                        <button type="button" onclick="calcClear()" class="py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300">C</button>
-                                        <button type="button" onclick="calcBackspace()" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-gray-200">⌫</button>
-                                        <button type="button" onclick="calcSqrt()" class="py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300">√</button>
-                                        <button type="button" onclick="calcAppend('/')" class="py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300">÷</button>
-
-                                        <button type="button" onclick="calcAppend('7')" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-white">7</button>
-                                        <button type="button" onclick="calcAppend('8')" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-white">8</button>
-                                        <button type="button" onclick="calcAppend('9')" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-white">9</button>
-                                        <button type="button" onclick="calcAppend('*')" class="py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300">×</button>
-
-                                        <button type="button" onclick="calcAppend('4')" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-white">4</button>
-                                        <button type="button" onclick="calcAppend('5')" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-white">5</button>
-                                        <button type="button" onclick="calcAppend('6')" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-white">6</button>
-                                        <button type="button" onclick="calcAppend('-')" class="py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300">−</button>
-
-                                        <button type="button" onclick="calcAppend('1')" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-white">1</button>
-                                        <button type="button" onclick="calcAppend('2')" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-white">2</button>
-                                        <button type="button" onclick="calcAppend('3')" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-white">3</button>
-                                        <button type="button" onclick="calcAppend('+')" class="py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300">+</button>
-
-                                        <button type="button" onclick="calcSquare()" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-indigo-300">x²</button>
-                                        <button type="button" onclick="calcAppend('0')" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-white">0</button>
-                                        <button type="button" onclick="calcAppend('.')" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-white">,</button>
-                                        <button type="button" onclick="calcEvaluate()" class="py-2.5 rounded-xl fiowis-btn-primary text-white">=</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Statusbalk -->
-                        <div class="grid grid-cols-3 gap-3 bg-black/50 p-3.5 rounded-2xl border border-white/10">
-                            <div>
-                                <span class="block text-[11px] uppercase tracking-wider text-gray-400">Moeilijkheid</span>
-                                <span id="game-level-badge" class="font-display text-sm sm:text-base font-extrabold text-indigo-300">Niveau 1: Basis</span>
-                            </div>
-                            <div class="border-x border-white/10">
-                                <span class="block text-[11px] uppercase tracking-wider text-gray-400">Jouw Totaal</span>
-                                <span id="game-earned-total-inline" class="font-display text-xl sm:text-2xl font-extrabold text-fuchsia-300 font-mono">0.00 pt</span>
-                                <span class="block text-[10px] text-emerald-400 font-mono mt-0.5">+<span id="game-potential-points">2.00</span> pt nu</span>
-                            </div>
-                            <div>
-                                <span class="block text-[11px] uppercase tracking-wider text-gray-400">Reeks</span>
-                                <span id="game-streak" class="font-display text-xl sm:text-2xl font-extrabold text-amber-400">0 🔥</span>
-                            </div>
-                        </div>
-
-                        <!-- Aflopende tijdsbalk -->
-                        <div class="space-y-1">
-                            <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                                <div id="question-decay-bar" class="h-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 transition-all duration-200" style="width: 100%"></div>
-                            </div>
-                            <div class="flex justify-between text-[11px] text-gray-400">
-                                <span id="question-duration-label">Tijdslimiet niveau 1: 1:00 (2,00 pt → 0,25 pt)</span>
-                                <span id="question-elapsed-text" class="font-mono">0:00 / 1:00</span>
-                            </div>
-                        </div>
-
-                        <!-- Vraag -->
-                        <div class="py-3 space-y-1.5">
-                            <span id="game-paragraaf-tag" class="inline-block px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-gray-400">
-                                Paragraaf 1.1
-                            </span>
-                            <div id="game-question" class="font-display text-xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug px-2">
-                                Herleid: 3x + 4x
-                            </div>
-                            <p id="game-last-earned" class="min-h-[1.5rem] text-xs sm:text-sm font-semibold text-emerald-400 mt-2"></p>
-                        </div>
-
-                        <!-- 4 Meerkeuze knoppen -->
-                        <div id="game-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"></div>
-
-                        <div id="game-next-btn-wrapper" class="hidden pt-1">
-                            <button type="button" onclick="generateNextMathQuestion()" class="fiowis-btn-primary px-8 py-3.5 rounded-full font-display font-bold text-sm sm:text-base text-white inline-flex items-center gap-2 shadow-lg">
-                                <span>Volgende vraag</span>
-                                <i class="fa-solid fa-arrow-right text-xs"></i>
-                            </button>
-                        </div>
-
-                        <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
-                            <div class="flex items-center gap-1.5">
-                                <span>Kies niveau:</span>
-                                <button onclick="setGameDifficulty(1)" id="lvl-btn-1" class="px-2.5 py-1 rounded-lg bg-fiowis-primary text-white font-bold">1 (1m)</button>
-                                <button onclick="setGameDifficulty(2)" id="lvl-btn-2" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-gray-300 font-bold">2 (2m)</button>
-                                <button onclick="setGameDifficulty(3)" id="lvl-btn-3" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-gray-300 font-bold">3 (3.5m)</button>
-                                <button onclick="setGameDifficulty(4)" id="lvl-btn-4" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-gray-300 font-bold">4 (5m)</button>
-                            </div>
-                            <button onclick="resetGamePoints()" class="hover:text-white underline">Punten resetten</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- DEEL B: FIOWIS METRO RUNNER -->
-                <div id="subway-game-wrapper" class="hidden max-w-4xl mx-auto glass-card rounded-3xl p-4 sm:p-6 border border-amber-400/50 space-y-4 shadow-2xl shadow-fuchsia-900/20">
-                    <div class="rounded-2xl bg-gradient-to-r from-amber-500/20 via-fuchsia-500/20 to-indigo-500/20 border border-amber-400/30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-amber-300">
-                            <i class="fa-solid fa-trophy text-amber-400"></i>
-                            <span>Beloning vrijgespeeld! Je hebt 10+ punten gehaald!</span>
-                        </div>
-                        <div class="flex items-center gap-3 text-xs font-mono">
-                            <span class="px-2.5 py-1 rounded-lg bg-black/40 text-indigo-300 border border-white/10">
-                                Herstart-pogingen: <strong id="subway-restarts-left" class="text-white">2 / 2</strong>
-                            </span>
-                            <span class="text-white/90">Muntenpot: <strong id="subway-total-wallet" class="text-amber-300">0</strong> <i class="fa-solid fa-coins text-amber-400"></i></span>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-fuchsia-600 flex items-center justify-center text-white text-lg shadow-lg">
-                                <i class="fa-solid fa-train-subway"></i>
-                            </div>
-                            <div>
-                                <h2 class="font-display text-xl font-bold text-white">Fiowis Metro Runner</h2>
-                                <p class="text-xs text-gray-400">Ontwijk metro's, spring over blokkades, buk onder balken en pak wiskunde-munten!</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-2.5">
-                            <div class="px-3.5 py-1.5 rounded-xl bg-black/50 border border-white/10 text-xs font-bold text-amber-400">
-                                <i class="fa-solid fa-coins mr-1"></i> Run: <span id="subway-coins">0</span>
-                            </div>
-                            <div class="px-3.5 py-1.5 rounded-xl bg-black/50 border border-white/10 text-xs font-bold text-white">
-                                Afstand: <span id="subway-distance">0</span>m
-                            </div>
-                            <button onclick="returnToMathAfterSubway()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors">
-                                <i class="fa-solid fa-arrow-left mr-1"></i> Terug
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] max-h-[540px] bg-[#1a0b2e] rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
-                        <canvas id="subway-canvas" class="w-full h-full block"></canvas>
-
-                        <div id="subway-start-overlay" class="absolute inset-0 bg-gradient-to-b from-indigo-950/80 via-purple-950/80 to-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center space-y-4 z-20">
-                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 via-fuchsia-500 to-cyan-400 flex items-center justify-center text-3xl text-white shadow-xl shadow-fuchsia-500/40 animate-bounce">
-                                <i class="fa-solid fa-person-running"></i>
-                            </div>
-                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Klaar voor Fiowis Metro Runner?</h3>
-                            <p class="text-sm text-gray-200 max-w-md">
-                                Verzamel onderweg willekeurige <strong>getallen en wiskundetekens</strong> (<span class="text-amber-300 font-bold">x², √, π, 7, ÷</span>) als munten om je poppetje nog mooier te maken!
-                            </p>
-                            <button type="button" onclick="beginSubwayRun()" class="fiowis-btn-primary px-9 py-4 rounded-full font-display font-extrabold text-base sm:text-lg text-white flex items-center gap-2.5 shadow-2xl">
-                                <i class="fa-solid fa-play"></i>
-                                <span>Start Metro Runner</span>
-                            </button>
-                        </div>
-
-                        <div id="subway-gameover-overlay" class="hidden absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center space-y-4 z-20">
-                            <div class="w-16 h-16 rounded-2xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-3xl text-rose-400">
-                                <i class="fa-solid fa-burst"></i>
-                            </div>
-                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Gecrasht tegen een obstakel!</h3>
-                            <p class="text-sm text-gray-300">
-                                Je hebt <strong id="subway-final-coins" class="text-amber-400">0 munten</strong> gewonnen over <strong id="subway-final-dist" class="text-white">0m</strong>!
-                                <br><span class="text-xs text-amber-300/90">Jouw totale muntenpot is nu <strong id="subway-overlay-wallet">0</strong> munten.</span>
-                            </p>
-                            <p id="subway-restart-status-msg" class="text-xs font-semibold text-indigo-300"></p>
-                            <div class="flex flex-wrap justify-center gap-3 pt-1">
-                                <button id="subway-retry-btn" onclick="retrySubwayRunner()" class="fiowis-btn-primary px-7 py-3 rounded-full font-bold text-sm text-white">
-                                    <i class="fa-solid fa-rotate-right mr-1.5"></i> Opnieuw Rennen (<span id="subway-retry-count">2</span> over)
-                                </button>
-                                <button onclick="returnToMathAfterSubway()" class="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 font-bold text-sm text-white">
-                                    Door met Opdrachten
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Outfit Shop -->
-                    <div class="bg-black/45 border border-white/10 rounded-2xl p-4 space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <i class="fa-solid fa-shirt text-fuchsia-400"></i>
-                                <h3 class="font-display text-sm sm:text-base font-bold text-white">Maak je poppetje mooier met jouw munten</h3>
-                            </div>
-                            <span class="text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">
-                                <i class="fa-solid fa-coins mr-1"></i> Saldo: <span id="shop-wallet-display">0</span> munten
-                            </span>
-                        </div>
-                        <div id="character-shop-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
-                        <p class="text-xs text-gray-400"><strong>Besturing:</strong> Pijltjestoetsen / WASD, swipe of gebruik de knoppen:</p>
-                        <div class="grid grid-cols-4 gap-2 w-full sm:w-auto">
-                            <button onpointerdown="subwayMoveLeft()" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-fiowis-primary active:scale-95 text-white font-bold text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-arrow-left"></i> Links</button>
-                            <button onpointerdown="subwayJump()" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-fiowis-primary active:scale-95 text-white font-bold text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-arrow-up"></i> Spring</button>
-                            <button onpointerdown="subwayDuck()" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-fiowis-primary active:scale-95 text-white font-bold text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-arrow-down"></i> Buk</button>
-                            <button onpointerdown="subwayMoveRight()" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-fiowis-primary active:scale-95 text-white font-bold text-xs flex items-center justify-center gap-1">Rechts <i class="fa-solid fa-arrow-right"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ========================================================= -->
-            <!-- 6. POMODORO TIMER & STUDIE STREAK VIEW                    -->
-            <!-- ========================================================= -->
-            <section id="view-pomodoro" class="hidden animate-slide-up max-w-2xl mx-auto">
-                <div class="glass-card rounded-3xl p-8 sm:p-10 text-center space-y-6">
-                    <div class="w-16 h-16 bg-amber-500/20 border border-amber-400/30 text-amber-400 rounded-2xl flex items-center justify-center text-3xl mx-auto">
-                        <i class="fa-solid fa-stopwatch"></i>
-                    </div>
-                    <div class="space-y-2">
-                        <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Pomodoro Focus Timer</h1>
-                        <p class="text-sm text-gray-400 max-w-md mx-auto">Studeer geconcentreerd in blokken van 25 minuten en verhoog je dagelijkse studie-streak!</p>
-                    </div>
-                    <div id="pomodoroDisplay" class="font-display text-6xl sm:text-7xl font-extrabold text-amber-400 tracking-wider py-3 font-mono">25:00</div>
-                    <div class="flex justify-center gap-3">
-                        <button type="button" id="pomoStartBtn" onclick="togglePomodoro()" class="fiowis-btn-primary px-7 py-3.5 rounded-2xl font-bold text-sm text-white">Start Timer</button>
-                        <button type="button" onclick="resetPomodoro()" class="px-6 py-3.5 bg-white/10 hover:bg-white/15 text-white font-bold text-sm rounded-2xl transition">Reset</button>
-                    </div>
-                    <div class="pt-5 border-t border-white/10">
-                        <p class="text-sm text-gray-300">Huidige studie-streak: <strong id="pomoStreakDetail" class="text-amber-400">2 dagen</strong> op rij geoefend! 🔥</p>
-                    </div>
-                </div>
-            </section>
-
+            </div>
         </main>
+
+        <footer id="uitleg" class="w-full max-w-6xl mx-auto px-6 py-6 flex items-center justify-between text-xs text-gray-500 border-t border-white/5">
+            <span>© 2026 Fiowis — Virtuele Passer &amp; Metro Runner</span>
+            <span>Gebruik ← en → of A/D om van spoor te wisselen in Metro Runner.</span>
+        </footer>
     </div>
 
-    <!-- =====================================================================
-         CUSTOM ALGEMENE MELDING MODAL
-         ===================================================================== -->
-    <div id="customModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4">
-        <div class="glass-card rounded-3xl max-w-md w-full p-6 border border-white/15 text-center space-y-4">
-            <div id="modalIcon" class="w-12 h-12 rounded-2xl bg-fiowis-primary/20 text-indigo-300 flex items-center justify-center mx-auto text-xl">
-                <i class="fa-solid fa-circle-info"></i>
-            </div>
-            <h3 id="modalTitle" class="font-display text-lg font-bold text-white">Melding</h3>
-            <p id="modalMessage" class="text-sm text-gray-300 leading-relaxed"></p>
-            <button type="button" onclick="closeModal()" class="fiowis-btn-primary w-full py-3 px-4 text-white rounded-2xl font-bold text-sm">
-                Begrepen
-            </button>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         EASTER EGG: KUIKENTJE SPRONG OVERLAY & BONUSOPGAVE MODAL
-         ===================================================================== -->
-    <div id="chickJumpOverlay" class="hidden fixed inset-0 z-50 pointer-events-none flex items-center justify-center">
-        <div id="chickJumpSprite" class="flex flex-col items-center bg-[#14141F]/95 border-2 border-amber-400 rounded-3xl px-7 py-5 shadow-2xl">
-            <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="32" cy="39" r="17" fill="#FACC15"/>
-                <circle cx="32" cy="22" r="13" fill="#FDE047"/>
-                <path d="M29 10C28 6 32 5 33 9C35 6 38 7 36 11" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round"/>
-                <ellipse cx="14" cy="34" rx="5" ry="9" transform="rotate(-35 14 34)" fill="#EAB308"/>
-                <ellipse cx="50" cy="34" rx="5" ry="9" transform="rotate(35 50 34)" fill="#EAB308"/>
-                <circle cx="27.5" cy="20.5" r="2.2" fill="#1E293B"/>
-                <circle cx="36.5" cy="20.5" r="2.2" fill="#1E293B"/>
-                <ellipse cx="24" cy="24" rx="2.5" ry="1.4" fill="#FB7185" fill-opacity="0.65"/>
-                <ellipse cx="40" cy="24" rx="2.5" ry="1.4" fill="#FB7185" fill-opacity="0.65"/>
-                <polygon points="29,23 35,23 32,28" fill="#F97316"/>
-                <path d="M26 55V59M23 59H29M38 55V59M35 59H41" stroke="#F97316" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-            <span class="mt-2 text-xs font-extrabold tracking-wide uppercase text-amber-400">Piep! Gevonden! ✨</span>
-        </div>
-    </div>
-
-    <div id="chickBonusModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-4 overflow-y-auto">
-        <div id="chickBonusCard" class="glass-card relative overflow-hidden rounded-3xl max-w-lg w-full p-5 sm:p-6 border-2 border-[#8172f8]/50 space-y-4 my-auto">
-            <div id="chickConfettiContainer" class="pointer-events-none absolute inset-0 overflow-hidden z-20"></div>
-
-            <button type="button" onclick="closeChickBonusModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 text-gray-300 hover:bg-white/20 flex items-center justify-center transition cursor-pointer z-10">
-                <i class="fa-solid fa-xmark text-sm"></i>
-            </button>
-
-            <div class="flex flex-col items-center text-center space-y-2 pt-1">
-                <div id="modalChickAvatar" class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center">
-                    <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="32" cy="39" r="16" fill="#FACC15"/>
-                        <circle cx="32" cy="22" r="12.5" fill="#FDE047"/>
-                        <path d="M29 10C28 6 32 5 33 9C35 6 38 7 36 11" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round"/>
-                        <circle cx="27.5" cy="20.5" r="2.1" fill="#1E293B" class="animate-chick-blink"/>
-                        <circle cx="36.5" cy="20.5" r="2.1" fill="#1E293B" class="animate-chick-blink"/>
-                        <polygon points="29,23 35,23 32,28" fill="#F97316"/>
-                    </svg>
-                </div>
-
-                <span class="px-3 py-0.5 rounded-full bg-fiowis-primary/20 text-indigo-300 text-[11px] font-bold uppercase tracking-wider">
-                    Geheime Bonusopgave • Hoofdstuk 1
+    <!-- =================================================================
+         2. APPLICATIE VIEW (PASSER + METRO RUNNER)
+         ================================================================= -->
+    <div id="app-view" class="hidden min-h-screen flex-col">
+        <!-- Top Bar -->
+        <header class="glass-card border-b border-white/10 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 z-20">
+            <div class="flex items-center gap-4">
+                <button onclick="appNav.showLanding()" class="text-gray-400 hover:text-white text-sm flex items-center gap-1.5 transition cursor-pointer">
+                    ← Terug
+                </button>
+                <span class="text-xl font-extrabold tracking-tight">
+                    F<span class="fiowis-dot-i">ı</span>ow<span class="fiowis-dot-i">ı</span>s
                 </span>
-                <h3 class="font-display text-lg sm:text-xl font-extrabold text-white">
-                    🐥 Je hebt het geheime kuikentje gevonden!
-                </h3>
-                <p class="text-xs sm:text-sm text-gray-300 leading-relaxed max-w-md">
-                    Los de bonusopgave in één keer goed op om je PIEP-teller te verhogen en de geheime titel vrij te spelen!
-                </p>
             </div>
 
-            <div class="bg-black/45 rounded-2xl p-4 border border-white/10 space-y-3">
-                <div class="flex items-center justify-between gap-2 text-[11px] font-semibold">
-                    <span id="bonusParagraphBadge" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300">§ 1.2 Hoeken berekenen</span>
-                    <span id="bonusCompletedIndicator" class="hidden items-center space-x-1 text-emerald-400 font-bold">
-                        <i class="fa-solid fa-circle-check"></i><span>Afgerond</span>
-                    </span>
+            <!-- Tab Wisselaar -->
+            <div class="flex items-center bg-black/40 p-1 rounded-xl border border-white/10">
+                <button id="tab-passer" onclick="appNav.switchTab('passer')" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 text-white transition cursor-pointer">
+                    🧭 Virtuele Passer
+                </button>
+                <button id="tab-metro" onclick="appNav.switchTab('metro')" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-gray-300 hover:text-white transition cursor-pointer">
+                    🚇 Metro Runner
+                </button>
+            </div>
+
+            <!-- Streak & Easter Egg Kuikentje -->
+            <div class="flex items-center gap-3 relative">
+                <div id="streak-badge" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold flex items-center gap-1.5">
+                    <span class="animate-flame">🔥</span>
+                    <span id="streak-count">0</span> streak
                 </div>
-                <div id="bonusIllustrationContainer" class="flex justify-center items-center bg-[#0C0C14] rounded-xl border border-white/10 p-3 min-h-[115px]"></div>
-                <p id="bonusQuestionText" class="text-sm font-bold text-white leading-snug"></p>
-                <div id="bonusAnswerArea" class="space-y-2"></div>
-            </div>
 
-            <div id="bonusFeedbackBox" class="hidden rounded-2xl p-3.5 text-xs sm:text-sm space-y-1.5 border"></div>
-
-            <div id="secretChampionRewardBox" class="hidden rounded-2xl p-3.5 bg-gradient-to-r from-fiowis-primary/20 via-amber-500/20 to-sky-500/20 border border-amber-400/40 text-center space-y-1">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">🏆 Geheime Titel Vrijgespeeld!</div>
-                <div class="text-sm sm:text-base font-extrabold text-white">🐥 Kuikentje van de Wiskunde</div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-                <button type="button" id="checkBonusBtn" onclick="checkChickBonusAnswer()" class="flex-1 py-2.5 px-4 fiowis-btn-primary text-white font-bold text-xs sm:text-sm rounded-xl transition flex items-center justify-center space-x-2 cursor-pointer">
-                    <i class="fa-solid fa-check"></i><span>Controleer antwoord</span>
-                </button>
-                <button type="button" id="newBonusBtn" onclick="loadRandomChickQuestion()" class="py-2.5 px-4 bg-white/10 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm rounded-xl transition flex items-center justify-center space-x-1.5 cursor-pointer">
-                    <i class="fa-solid fa-shuffle"></i><span>Nieuwe bonusopgave</span>
+                <button onclick="triggerChickEgg(this)" title="Piep!" class="relative w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition cursor-pointer">
+                    <svg class="w-6 h-6 animate-chick-wobble" viewBox="0 0 36 36">
+                        <circle cx="18" cy="20" r="11" fill="#FACC15"/>
+                        <circle cx="18" cy="12" r="8" fill="#FDE047"/>
+                        <circle cx="15" cy="11" r="1.3" fill="#1E293B" class="animate-chick-blink"/>
+                        <circle cx="21" cy="11" r="1.3" fill="#1E293B" class="animate-chick-blink"/>
+                        <polygon points="16,13.5 20,13.5 18,16.5" fill="#F97316"/>
+                    </svg>
                 </button>
             </div>
-        </div>
+        </header>
+
+        <!-- SUBVIEW A: VIRTUELE PASSER -->
+        <section id="panel-passer" class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+            <aside class="w-full lg:w-80 glass-card border-r border-white/10 p-4 flex flex-col gap-4 overflow-y-auto z-10">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-gray-400 font-semibold mb-2">Achtergrond</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="compassApp.setBgMode('axes')" data-bg="axes" class="bg-mode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white border border-indigo-400/50 cursor-pointer">x- &amp; y-as</button>
+                        <button onclick="compassApp.setBgMode('grid')" data-bg="grid" class="bg-mode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 cursor-pointer">Ruitjes</button>
+                        <button onclick="compassApp.setBgMode('lines')" data-bg="lines" class="bg-mode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 cursor-pointer">Lijntjes</button>
+                        <button onclick="compassApp.setBgMode('blank')" data-bg="blank" class="bg-mode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 cursor-pointer">Blanco</button>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-black/40 border border-white/10 space-y-1.5 text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Middelpunt (naald):</span>
+                        <span id="stat-center" class="font-mono font-bold text-indigo-300">(0, 0)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Straal (r):</span>
+                        <span id="stat-radius" class="font-mono font-bold text-emerald-300">3.0 cm</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Diameter (d):</span>
+                        <span id="stat-diameter" class="font-mono font-bold text-purple-300">6.0 cm</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                        <span class="text-xs font-medium">🧲 Magneet op rooster</span>
+                        <input id="snap-toggle" type="checkbox" checked onchange="compassApp.snapToGrid = this.checked" class="accent-indigo-500 w-4 h-4">
+                    </label>
+
+                    <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                        <label class="flex items-center justify-between cursor-pointer">
+                            <span class="text-xs font-medium">🔒 Vaste straal instellen</span>
+                            <input id="lock-radius-toggle" type="checkbox" onchange="compassApp.toggleLockRadius(this.checked)" class="accent-indigo-500 w-4 h-4">
+                        </label>
+                        <div class="flex items-center gap-2">
+                            <input id="radius-slider" type="range" min="1" max="8" step="0.5" value="3" oninput="compassApp.setRadiusUnits(parseFloat(this.value))" class="w-full accent-indigo-500">
+                            <span id="radius-slider-val" class="text-xs font-mono w-10 text-right">3.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-gray-400 font-semibold mb-2">Potloodkleur &amp; Dikte</label>
+                    <div class="flex items-center gap-2 mb-2">
+                        <button onclick="compassApp.setColor('#818cf8')" class="w-6 h-6 rounded-full bg-indigo-400 border-2 border-white cursor-pointer"></button>
+                        <button onclick="compassApp.setColor('#34d399')" class="w-6 h-6 rounded-full bg-emerald-400 border border-white/30 cursor-pointer"></button>
+                        <button onclick="compassApp.setColor('#f472b6')" class="w-6 h-6 rounded-full bg-pink-400 border border-white/30 cursor-pointer"></button>
+                        <button onclick="compassApp.setColor('#fbbf24')" class="w-6 h-6 rounded-full bg-amber-400 border border-white/30 cursor-pointer"></button>
+                        <button onclick="compassApp.setColor('#ffffff')" class="w-6 h-6 rounded-full bg-white border border-white/30 cursor-pointer"></button>
+                        <input type="color" value="#818cf8" onchange="compassApp.setColor(this.value)" class="w-7 h-7 rounded bg-transparent cursor-pointer">
+                    </div>
+                    <input type="range" min="1" max="8" value="3" oninput="compassApp.lineWidth = parseInt(this.value)" class="w-full accent-indigo-500">
+                </div>
+
+                <div class="mt-auto pt-2 grid grid-cols-2 gap-2">
+                    <button onclick="compassApp.drawFullCircle()" class="col-span-2 fiowis-btn-primary py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">
+                        ⭕ Teken 360° Cirkel
+                    </button>
+                    <button onclick="compassApp.undo()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold cursor-pointer">
+                        ↩ Ongedaan
+                    </button>
+                    <button onclick="compassApp.clear()" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-semibold cursor-pointer">
+                        🗑 Wissen
+                    </button>
+                    <button onclick="compassApp.exportPNG()" class="col-span-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold cursor-pointer">
+                        💾 Download als PNG
+                    </button>
+                </div>
+            </aside>
+
+            <div id="canvas-wrapper" class="flex-1 relative min-h-[460px] bg-[#09090E] overflow-hidden">
+                <canvas id="bg-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+                <canvas id="draw-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+                <canvas id="ui-canvas" class="absolute inset-0 w-full h-full cursor-grab"></canvas>
+
+                <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur text-[11px] text-gray-300 border border-white/10 pointer-events-none">
+                    💡 Sleep de <b>rode naaldpunt</b> om te verplaatsen • Sleep het <b>potlood</b> om te tekenen
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBVIEW B: METRO RUNNER GAME -->
+        <section id="panel-metro" class="hidden flex-1 flex-col items-center justify-center p-4 sm:p-6 relative">
+            <div class="max-w-2xl w-full flex flex-col gap-3">
+                <!-- HUD Balk boven de game -->
+                <div class="glass-card px-5 py-3 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-4 text-sm font-bold">
+                        <span>Score: <span id="metro-score" class="text-indigo-400 font-mono">0</span></span>
+                        <span>Levens: <span id="metro-lives">❤️❤️❤️</span></span>
+                    </div>
+
+                    <!-- Huidige Wiskundevraag -->
+                    <div id="metro-question-box" class="px-4 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-center">
+                        <span class="text-[11px] uppercase tracking-wider text-indigo-300 block">Kies het juiste spoor:</span>
+                        <span id="metro-question" class="text-base sm:text-lg font-extrabold text-white">Straal r = 4 → Diameter d = ?</span>
+                    </div>
+
+                    <select id="metro-topic" onchange="metroGame.setTopic(this.value)" class="bg-black/50 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-gray-200 focus:outline-none">
+                        <option value="circles">Cirkels (r &amp; d)</option>
+                        <option value="math">Rekenen (+, −, ×)</option>
+                        <option value="mixed">Alles door elkaar</option>
+                    </select>
+                </div>
+
+                <!-- Game Canvas Container -->
+                <div id="metro-wrapper" class="relative w-full h-[440px] rounded-3xl overflow-hidden border border-white/15 bg-[#07070C] shadow-2xl">
+                    <canvas id="metro-canvas" class="w-full h-full block"></canvas>
+
+                    <!-- Start / Game Over Overlay -->
+                    <div id="metro-overlay" class="absolute inset-0 bg-black/75 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6">
+                        <div class="text-5xl mb-3">🚇</div>
+                        <h2 id="metro-overlay-title" class="text-2xl sm:text-3xl font-extrabold mb-2">Fiowis Metro Runner</h2>
+                        <p id="metro-overlay-sub" class="text-gray-300 text-sm max-w-md mb-6">
+                            Gebruik <b>← / →</b> (of A / D) om van spoor te wisselen. Ren door de poort met het juiste antwoord op de wiskundevraag!
+                        </p>
+                        <button onclick="metroGame.start()" class="fiowis-btn-primary px-8 py-3.5 rounded-2xl font-bold text-white text-base cursor-pointer">
+                            ▶ Start Rennen
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Touch / Klik knoppen voor mobiel of muis -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button onpointerdown="metroGame.moveLeft()" class="glass-card glass-card-interactive py-3.5 rounded-2xl font-bold text-base text-white active:scale-95 transition cursor-pointer">
+                        ◀ Spoor Links
+                    </button>
+                    <button onpointerdown="metroGame.moveRight()" class="glass-card glass-card-interactive py-3.5 rounded-2xl font-bold text-base text-white active:scale-95 transition cursor-pointer">
+                        Spoor Rechts ▶
+                    </button>
+                </div>
+            </div>
+        </section>
     </div>
 
-    <!-- =====================================================================
-         AI WISKUNDE TUTOR MODAL
-         ===================================================================== -->
-    <div id="tutor-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-md animate-fade-in">
-        <div class="glass-card w-full max-w-3xl rounded-3xl overflow-hidden flex flex-col h-[82vh] max-h-[720px] border border-fiowis-primary/40 shadow-2xl shadow-fiowis-primary/25">
-            <div class="p-4 sm:p-5 border-b border-white/10 bg-[#0D0D14] flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#7c5dfa] to-[#6366f1] flex items-center justify-center text-white text-lg shadow-lg">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
-                    <div>
-                        <h2 class="font-display text-base sm:text-lg font-bold text-white flex items-center gap-2">
-                            Fiowis AI Wiskunde Tutor
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        </h2>
-                        <p class="text-xs text-gray-400">Stel elke wiskundevraag en krijg direct stapsgewijze uitleg.</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="clearTutorChat()" class="text-xs text-gray-400 hover:text-white px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 transition-colors" title="Gesprek wissen">
-                        <i class="fa-solid fa-rotate-right"></i>
-                    </button>
-                    <button onclick="closeTutorModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rose-500/20 text-gray-300 hover:text-rose-400 flex items-center justify-center transition-colors">
-                        <i class="fa-solid fa-xmark text-base"></i>
-                    </button>
-                </div>
-            </div>
+    <!-- =================================================================
+         JAVASCRIPT LOGICA (NAVIGATIE, PASSER & METRO RUNNER)
+         ================================================================= -->
+    <script>
+        // 1. Navigatie Controller
+        const appNav = {
+            openApp(tab = 'passer') {
+                document.getElementById('landing-view').classList.add('hidden');
+                const appView = document.getElementById('app-view');
+                appView.classList.remove('hidden');
+                appView.classList.add('flex');
+                this.switchTab(tab);
+            },
+            showLanding() {
+                metroGame.stop();
+                document.getElementById('app-view').classList.add('hidden');
+                document.getElementById('app-view').classList.remove('flex');
+                document.getElementById('landing-view').classList.remove('hidden');
+            },
+            switchTab(tab) {
+                const passerPanel = document.getElementById('panel-passer');
+                const metroPanel = document.getElementById('panel-metro');
+                const tabPasser = document.getElementById('tab-passer');
+                const tabMetro = document.getElementById('tab-metro');
 
-            <div id="tutor-messages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 selectable-text bg-[#09090E]/70">
-                <div class="flex items-start gap-3 max-w-2xl">
-                    <div class="w-8 h-8 rounded-xl bg-fiowis-primary/20 border border-fiowis-primary/40 flex items-center justify-center text-indigo-300 text-xs shrink-0 mt-1">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    </div>
-                    <div class="bg-white/5 border border-white/10 rounded-2xl rounded-tl-none p-4 text-sm text-gray-200 leading-relaxed space-y-2">
-                        <p>Hoi! Ik ben jouw persoonlijke <strong>Fiowis Wiskunde Tutor</strong>. 👋</p>
-                        <p>Typ hieronder een som of wiskundevraag (bijv. <code>2x + 5 = 17</code>, <code>15% van 80</code>, of een meetkundevraag), dan leg ik stap voor stap uit hoe je het oplost!</p>
-                    </div>
-                </div>
-            </div>
+                if (tab === 'passer') {
+                    metroGame.stop();
+                    passerPanel.classList.remove('hidden');
+                    metroPanel.classList.add('hidden');
+                    metroPanel.classList.remove('flex');
+                    tabPasser.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 text-white transition cursor-pointer';
+                    tabMetro.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold text-gray-300 hover:text-white transition cursor-pointer';
+                    requestAnimationFrame(() => compassApp.resizeCanvases());
+                } else {
+                    passerPanel.classList.add('hidden');
+                    metroPanel.classList.remove('hidden');
+                    metroPanel.classList.add('flex');
+                    tabMetro.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 text-white transition cursor-pointer';
+                    tabPasser.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold text-gray-300 hover:text-white transition cursor-pointer';
+                    requestAnimationFrame(() => metroGame.resize());
+                }
+            }
+        };
 
-            <div class="px-4 sm:px-6 py-2.5 border-t border-white/5 bg-black/40 flex items-center gap-2 overflow-x-auto no-scrollbar">
-                <span class="text-[11px] font-semibold text-gray-500 uppercase shrink-0">Probeer:</span>
-                <button onclick="sendSuggestedQuestion('Hoe los ik 2x + 5 = 17 stap voor stap op?')" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-white/5 hover:bg-fiowis-primary/20 hover:text-indigo-300 text-gray-300 border border-white/10 transition-colors">
-                    2x + 5 = 17 oplossen
-                </button>
-                <button onclick="sendSuggestedQuestion('Leg de stelling van Pythagoras uit met een simpel voorbeeld.')" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-white/5 hover:bg-fiowis-primary/20 hover:text-indigo-300 text-gray-300 border border-white/10 transition-colors">
-                    Stelling van Pythagoras
-                </button>
-                <button onclick="sendSuggestedQuestion('Hoe bereken ik 15% van 80?')" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-white/5 hover:bg-fiowis-primary/20 hover:text-indigo-300 text-gray-300 border border-white/10 transition-colors">
-                    15% van 80
-                </button>
-            </div>
+        // 2. Virtuele Passer Engine
+        class CompassApp {
+            constructor() {
+                this.bgCanvas = document.getElementById('bg-canvas');
+                this.drawCanvas = document.getElementById('draw-canvas');
+                this.uiCanvas = document.getElementById('ui-canvas');
+                this.bgCtx = this.bgCanvas.getContext('2d');
+                this.drawCtx = this.drawCanvas.getContext('2d');
+                this.uiCtx = this.uiCanvas.getContext('2d');
 
-            <form onsubmit="handleTutorSubmit(event)" class="p-4 border-t border-white/10 bg-[#0B0B10] flex gap-3">
-                <input type="text" id="tutor-input" placeholder="Typ hier jouw wiskundevraag of opdracht..." class="flex-1 bg-white/5 border border-white/15 focus:border-fiowis-primary rounded-2xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none transition-colors">
-                <button type="submit" class="fiowis-btn-primary px-6 py-3 rounded-2xl font-bold text-sm text-white flex items-center gap-2 shrink-0">
-                    <span>Verstuur</span>
-                    <i class="fa-solid fa-paper-plane text-xs"></i>
-                </button>
-            </form>
-        </div>
-    </div>
+                this.gridSize = 40;
+                this.bgMode = 'axes';
+                this.snapToGrid = true;
+                this.lockRadius = false;
+                this.color = '#818cf8';
+                this.lineWidth = 3;
 
-    <!-- ZWEVENDE AI CHATKNOP -->
-    <button id="floating-ai-btn" onclick="openTutorModal()" class="fixed bottom-5 right-5 z-40 fiowis-btn-primary w-14 h-14 sm:w-auto sm:px-5 sm:h-14 rounded-full flex items-center justify-center gap-2.5 text-white font-bold text-sm shadow-2xl shadow-fiowis-primary/50" title="Stel een wiskundevraag">
-        <i class="fa-solid fa-comment-dots text-xl"></i>
-        <span class="hidden sm:inline">Vraag over opdracht?</span>
-    </button>
+                this.needle = { x: 0, y: 0 };
+                this.pencil = { x: 120, y: 0 };
+                this.dragging = null;
+                this.lastAngle = null;
+                this.history = [];
+                this.initialized = false;
 
-    <!-- Application Logic -->
-    <script src="app.js"></script>
+                this.bindEvents();
+            }
+
+            resizeCanvases() {
+                const wrapper = document.getElementById('canvas-wrapper');
+                const w = wrapper.clientWidth;
+                const h = wrapper.clientHeight;
+                if (w === 0 || h === 0) return;
+
+                let tempImg = null;
+                if (this.initialized && this.drawCanvas.width > 0 && this.drawCanvas.height > 0) {
+                    tempImg = this.drawCtx.getImageData(0, 0, this.drawCanvas.width, this.drawCanvas.height);
+                }
+
+                [this.bgCanvas, this.drawCanvas, this.uiCanvas].forEach(c => {
+                    c.width = w;
+                    c.height = h;
+                });
+
+                this.origin = {
+                    x: Math.round((w / 2) / this.gridSize) * this.gridSize,
+                    y: Math.round((h / 2) / this.gridSize) * this.gridSize
+                };
+
+                if (!this.initialized) {
+                    this.needle = { x: this.origin.x, y: this.origin.y };
+                    this.pencil = { x: this.origin.x + 3 * this.gridSize, y: this.origin.y };
+                    this.initialized = true;
+                    this.saveHistoryState();
+                } else if (tempImg) {
+                    this.drawCtx.putImageData(tempImg, 0, 0);
+                }
+
+                this.drawBackground();
+                this.renderCompass();
+                this.updateStats();
+            }
+
+            saveHistoryState() {
+                if (this.drawCanvas.width === 0 || this.drawCanvas.height === 0) return;
+                if (this.history.length > 20) this.history.shift();
+                this.history.push(this.drawCtx.getImageData(0, 0, this.drawCanvas.width, this.drawCanvas.height));
+            }
+
+            undo() {
+                if (this.history.length > 1) {
+                    this.history.pop();
+                    this.drawCtx.putImageData(this.history[this.history.length - 1], 0, 0);
+                }
+            }
+
+            clear() {
+                this.drawCtx.clearRect(0, 0, this.drawCanvas.width, this.drawCanvas.height);
+                this.saveHistoryState();
+            }
+
+            setBgMode(mode) {
+                this.bgMode = mode;
+                document.querySelectorAll('.bg-mode-btn').forEach(btn => {
+                    const active = btn.dataset.bg === mode;
+                    btn.className = active
+                        ? 'bg-mode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white border border-indigo-400/50 cursor-pointer'
+                        : 'bg-mode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 cursor-pointer';
+                });
+                this.drawBackground();
+            }
+
+            setColor(hex) {
+                this.color = hex;
+                this.renderCompass();
+            }
+
+            toggleLockRadius(locked) {
+                this.lockRadius = locked;
+            }
+
+            setRadiusUnits(units) {
+                document.getElementById('radius-slider-val').textContent = units.toFixed(1);
+                const angle = Math.atan2(this.pencil.y - this.needle.y, this.pencil.x - this.needle.x);
+                const rPx = units * this.gridSize;
+                this.pencil.x = this.needle.x + Math.cos(angle) * rPx;
+                this.pencil.y = this.needle.y + Math.sin(angle) * rPx;
+                this.renderCompass();
+                this.updateStats();
+            }
+
+            drawBackground() {
+                const ctx = this.bgCtx;
+                const w = this.bgCanvas.width;
+                const h = this.bgCanvas.height;
+                ctx.clearRect(0, 0, w, h);
+
+                if (this.bgMode === 'blank') return;
+
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+                ctx.lineWidth = 1;
+
+                if (this.bgMode === 'lines') {
+                    for (let y = this.origin.y % this.gridSize; y < h; y += this.gridSize) {
+                        ctx.beginPath();
+                        ctx.moveTo(0, y);
+                        ctx.lineTo(w, y);
+                        ctx.stroke();
+                    }
+                    return;
+                }
+
+                for (let x = this.origin.x % this.gridSize; x < w; x += this.gridSize) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, h);
+                    ctx.stroke();
+                }
+                for (let y = this.origin.y % this.gridSize; y < h; y += this.gridSize) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(w, y);
+                    ctx.stroke();
+                }
+
+                if (this.bgMode === 'axes') {
+                    ctx.strokeStyle = 'rgba(129, 140, 248, 0.55)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, this.origin.y);
+                    ctx.lineTo(w, this.origin.y);
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.moveTo(this.origin.x, 0);
+                    ctx.lineTo(this.origin.x, h);
+                    ctx.stroke();
+
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+                    ctx.font = '11px monospace';
+                    for (let x = this.origin.x % this.gridSize; x < w; x += this.gridSize) {
+                        const val = Math.round((x - this.origin.x) / this.gridSize);
+                        if (val !== 0) ctx.fillText(val, x - 4, this.origin.y + 14);
+                    }
+                    for (let y = this.origin.y % this.gridSize; y < h; y += this.gridSize) {
+                        const val = Math.round((this.origin.y - y) / this.gridSize);
+                        if (val !== 0) ctx.fillText(val, this.origin.x + 6, y + 4);
+                    }
+                }
+            }
+
+            renderCompass() {
+                const ctx = this.uiCtx;
+                ctx.clearRect(0, 0, this.uiCanvas.width, this.uiCanvas.height);
+
+                const nx = this.needle.x;
+                const ny = this.needle.y;
+                const px = this.pencil.x;
+                const py = this.pencil.y;
+
+                const midX = (nx + px) / 2;
+                const midY = (ny + py) / 2;
+                const dx = px - nx;
+                const dy = py - ny;
+                const dist = Math.hypot(dx, dy);
+                const angle = Math.atan2(dy, dx);
+
+                const heightOffset = Math.max(90, dist * 0.65);
+                const hingeX = midX + Math.sin(angle) * heightOffset;
+                const hingeY = midY - Math.cos(angle) * heightOffset;
+
+                ctx.save();
+                ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(nx, ny);
+                ctx.lineTo(px, py);
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.lineCap = 'round';
+                ctx.lineWidth = 6;
+                ctx.strokeStyle = '#94a3b8';
+                ctx.beginPath();
+                ctx.moveTo(hingeX, hingeY);
+                ctx.lineTo(nx, ny);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(hingeX, hingeY);
+                ctx.lineTo(px, py);
+                ctx.stroke();
+
+                ctx.fillStyle = '#475569';
+                ctx.beginPath();
+                ctx.arc(hingeX, hingeY, 10, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.fillStyle = '#f43f5e';
+                ctx.beginPath();
+                ctx.arc(nx, ny, 7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(px, py, 9, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+
+            drawFullCircle() {
+                const r = Math.hypot(this.pencil.x - this.needle.x, this.pencil.y - this.needle.y);
+                this.drawCtx.save();
+                this.drawCtx.strokeStyle = this.color;
+                this.drawCtx.lineWidth = this.lineWidth;
+                this.drawCtx.beginPath();
+                this.drawCtx.arc(this.needle.x, this.needle.y, r, 0, Math.PI * 2);
+                this.drawCtx.stroke();
+                this.drawCtx.restore();
+                this.saveHistoryState();
+            }
+
+            exportPNG() {
+                const temp = document.createElement('canvas');
+                temp.width = this.drawCanvas.width;
+                temp.height = this.drawCanvas.height;
+                const tCtx = temp.getContext('2d');
+                tCtx.fillStyle = '#09090E';
+                tCtx.fillRect(0, 0, temp.width, temp.height);
+                tCtx.drawImage(this.bgCanvas, 0, 0);
+                tCtx.drawImage(this.drawCanvas, 0, 0);
+
+                const link = document.createElement('a');
+                link.download = 'fiowis-passer-tekening.png';
+                link.href = temp.toDataURL('image/png');
+                link.click();
+            }
+
+            updateStats() {
+                const cx = ((this.needle.x - this.origin.x) / this.gridSize).toFixed(1);
+                const cy = ((this.origin.y - this.needle.y) / this.gridSize).toFixed(1);
+                const r = (Math.hypot(this.pencil.x - this.needle.x, this.pencil.y - this.needle.y) / this.gridSize).toFixed(1);
+                const d = (r * 2).toFixed(1);
+
+                document.getElementById('stat-center').textContent = `(${cx}, ${cy})`;
+                document.getElementById('stat-radius').textContent = `${r} cm`;
+                document.getElementById('stat-diameter').textContent = `${d} cm`;
+                document.getElementById('radius-slider').value = Math.min(8, Math.max(1, parseFloat(r)));
+                document.getElementById('radius-slider-val').textContent = r;
+            }
+
+            bindEvents() {
+                window.addEventListener('resize', () => {
+                    this.resizeCanvases();
+                    metroGame.resize();
+                });
+
+                const getPos = (e) => {
+                    const rect = this.uiCanvas.getBoundingClientRect();
+                    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+                };
+
+                this.uiCanvas.addEventListener('pointerdown', (e) => {
+                    const pos = getPos(e);
+                    if (Math.hypot(pos.x - this.needle.x, pos.y - this.needle.y) < 18) {
+                        this.dragging = 'needle';
+                        this.uiCanvas.setPointerCapture(e.pointerId);
+                    } else if (Math.hypot(pos.x - this.pencil.x, pos.y - this.pencil.y) < 22) {
+                        this.dragging = 'pencil';
+                        this.lastAngle = Math.atan2(this.pencil.y - this.needle.y, this.pencil.x - this.needle.x);
+                        this.uiCanvas.setPointerCapture(e.pointerId);
+                    }
+                });
+
+                this.uiCanvas.addEventListener('pointermove', (e) => {
+                    if (!this.dragging) return;
+                    const pos = getPos(e);
+
+                    if (this.dragging === 'needle') {
+                        const dx = this.pencil.x - this.needle.x;
+                        const dy = this.pencil.y - this.needle.y;
+
+                        let nx = pos.x;
+                        let ny = pos.y;
+                        if (this.snapToGrid) {
+                            nx = Math.round((nx - this.origin.x) / (this.gridSize / 2)) * (this.gridSize / 2) + this.origin.x;
+                            ny = Math.round((ny - this.origin.y) / (this.gridSize / 2)) * (this.gridSize / 2) + this.origin.y;
+                        }
+                        this.needle.x = nx;
+                        this.needle.y = ny;
+                        this.pencil.x = nx + dx;
+                        this.pencil.y = ny + dy;
+                    } else if (this.dragging === 'pencil') {
+                        const newAngle = Math.atan2(pos.y - this.needle.y, pos.x - this.needle.x);
+                        let radius = Math.hypot(this.pencil.x - this.needle.x, this.pencil.y - this.needle.y);
+
+                        if (!this.lockRadius) {
+                            radius = Math.max(20, Math.hypot(pos.x - this.needle.x, pos.y - this.needle.y));
+                        }
+
+                        this.drawCtx.save();
+                        this.drawCtx.strokeStyle = this.color;
+                        this.drawCtx.lineWidth = this.lineWidth;
+                        this.drawCtx.lineCap = 'round';
+                        this.drawCtx.beginPath();
+                        const diff = newAngle - this.lastAngle;
+                        const anticlockwise = (diff < 0 && diff > -Math.PI) || diff > Math.PI;
+                        this.drawCtx.arc(this.needle.x, this.needle.y, radius, this.lastAngle, newAngle, anticlockwise);
+                        this.drawCtx.stroke();
+                        this.drawCtx.restore();
+
+                        this.pencil.x = this.needle.x + Math.cos(newAngle) * radius;
+                        this.pencil.y = this.needle.y + Math.sin(newAngle) * radius;
+                        this.lastAngle = newAngle;
+                    }
+
+                    this.renderCompass();
+                    this.updateStats();
+                });
+
+                this.uiCanvas.addEventListener('pointerup', () => {
+                    if (this.dragging === 'pencil') this.saveHistoryState();
+                    this.dragging = null;
+                });
+            }
+        }
+
+        // 3. Metro Runner Game Engine (Subway Surfers stijl)
+        class MetroRunnerGame {
+            constructor() {
+                this.canvas = document.getElementById('metro-canvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.running = false;
+                this.lane = 1; // 0 = links, 1 = midden, 2 = rechts
+                this.playerX = 0.5;
+                this.score = 0;
+                this.streak = 0;
+                this.lives = 3;
+                this.speed = 0.0042;
+                this.trackOffset = 0;
+                this.topic = 'circles';
+                this.gate = null;
+                this.flashColor = null;
+                this.flashTimer = 0;
+                this.animId = null;
+
+                window.addEventListener('keydown', (e) => {
+                    if (!this.running) return;
+                    if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') this.moveLeft();
+                    if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') this.moveRight();
+                });
+            }
+
+            resize() {
+                const wrap = document.getElementById('metro-wrapper');
+                if (!wrap) return;
+                this.canvas.width = wrap.clientWidth;
+                this.canvas.height = wrap.clientHeight;
+                if (!this.running) this.renderStaticPreview();
+            }
+
+            setTopic(topic) {
+                this.topic = topic;
+                if (this.running) this.spawnGate();
+            }
+
+            moveLeft() {
+                if (this.lane > 0) this.lane--;
+            }
+
+            moveRight() {
+                if (this.lane < 2) this.lane++;
+            }
+
+            start() {
+                this.resize();
+                this.score = 0;
+                this.streak = 0;
+                this.lives = 3;
+                this.lane = 1;
+                this.playerX = 0.5;
+                this.speed = 0.0042;
+                this.running = true;
+
+                document.getElementById('metro-overlay').classList.add('hidden');
+                this.updateHUD();
+                this.spawnGate();
+                this.loop();
+            }
+
+            stop() {
+                this.running = false;
+                if (this.animId) cancelAnimationFrame(this.animId);
+            }
+
+            generateMathProblem() {
+                const useCircles = this.topic === 'circles' || (this.topic === 'mixed' && Math.random() > 0.5);
+                let qText = '';
+                let correct = 0;
+
+                if (useCircles) {
+                    const r = Math.floor(Math.random() * 14) + 2;
+                    if (Math.random() > 0.45) {
+                        qText = `Straal r = ${r} cm → Diameter d = ?`;
+                        correct = r * 2;
+                    } else {
+                        const d = r * 2;
+                        qText = `Diameter d = ${d} cm → Straal r = ?`;
+                        correct = r;
+                    }
+                } else {
+                    const mode = Math.floor(Math.random() * 3);
+                    if (mode === 0) {
+                        const a = Math.floor(Math.random() * 11) + 2;
+                        const b = Math.floor(Math.random() * 11) + 2;
+                        qText = `${a} × ${b} = ?`;
+                        correct = a * b;
+                    } else if (mode === 1) {
+                        const a = Math.floor(Math.random() * 40) + 15;
+                        const b = Math.floor(Math.random() * 35) + 10;
+                        qText = `${a} + ${b} = ?`;
+                        correct = a + b;
+                    } else {
+                        const a = Math.floor(Math.random() * 50) + 30;
+                        const b = Math.floor(Math.random() * 25) + 5;
+                        qText = `${a} − ${b} = ?`;
+                        correct = a - b;
+                    }
+                }
+
+                // Genereer 2 unieke foute antwoorden
+                const options = new Set([correct]);
+                while (options.size < 3) {
+                    const delta = (Math.floor(Math.random() * 5) + 1) * (Math.random() > 0.5 ? 1 : -1);
+                    const candidate = Math.max(1, correct + delta);
+                    options.add(candidate);
+                }
+
+                const shuffled = Array.from(options).sort(() => Math.random() - 0.5);
+                return {
+                    question: qText,
+                    answers: shuffled,
+                    correctLane: shuffled.indexOf(correct)
+                };
+            }
+
+            spawnGate() {
+                const problem = this.generateMathProblem();
+                document.getElementById('metro-question').textContent = problem.question;
+                this.gate = {
+                    z: 0.02, // 0 = horizon, 1 = speler
+                    answers: problem.answers,
+                    correctLane: problem.correctLane
+                };
+            }
+
+            updateHUD() {
+                document.getElementById('metro-score').textContent = this.score;
+                document.getElementById('metro-lives').textContent = '❤️'.repeat(Math.max(0, this.lives)) || '💀';
+                document.getElementById('streak-count').textContent = this.streak;
+            }
+
+            getLaneX(laneIndex, z, w) {
+                // Perspectief projectie van horizon naar onderkant scherm
+                const horizonX = w * 0.5;
+                const bottomSpread = w * 0.28;
+                const targetX = horizonX + (laneIndex - 1) * bottomSpread;
+                return horizonX + (targetX - horizonX) * z;
+            }
+
+            renderStaticPreview() {
+                const ctx = this.ctx;
+                const w = this.canvas.width;
+                const h = this.canvas.height;
+                ctx.fillStyle = '#07070C';
+                ctx.fillRect(0, 0, w, h);
+                this.drawTracks(w, h);
+            }
+
+            drawTracks(w, h) {
+                const horizonY = h * 0.24;
+
+                // Tunnel / lucht gloed
+                const grad = ctxGrad = this.ctx.createLinearGradient(0, 0, 0, h);
+                grad.addColorStop(0, '#0f172a');
+                grad.addColorStop(0.25, '#1e1b4b');
+                grad.addColorStop(1, '#050509');
+                this.ctx.fillStyle = grad;
+                this.ctx.fillRect(0, 0, w, h);
+
+                // 3 Metro sporen
+                for (let l = 0; l < 3; l++) {
+                    const topX = this.getLaneX(l, 0.05, w);
+                    const botX = this.getLaneX(l, 1.0, w);
+
+                    this.ctx.strokeStyle = 'rgba(129, 140, 248, 0.35)';
+                    this.ctx.lineWidth = 3;
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(topX - 6, horizonY);
+                    this.ctx.lineTo(botX - 36, h);
+                    this.ctx.stroke();
+
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(topX + 6, horizonY);
+                    this.ctx.lineTo(botX + 36, h);
+                    this.ctx.stroke();
+                }
+
+                // Bewegende dwarsliggers
+                for (let i = 0; i < 12; i++) {
+                    const z = ((i / 12) + this.trackOffset) % 1;
+                    const y = horizonY + (h - horizonY) * (z * z);
+                    const span = w * 0.44 * z;
+                    this.ctx.strokeStyle = `rgba(255,255,255,${0.04 + z * 0.14})`;
+                    this.ctx.lineWidth = 1 + z * 3;
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(w * 0.5 - span, y);
+                    this.ctx.lineTo(w * 0.5 + span, y);
+                    this.ctx.stroke();
+                }
+            }
+
+            loop() {
+                if (!this.running) return;
+                const ctx = this.ctx;
+                const w = this.canvas.width;
+                const h = this.canvas.height;
+                const horizonY = h * 0.24;
+
+                this.trackOffset = (this.trackOffset + this.speed * 2.2) % 1;
+                this.drawTracks(w, h);
+
+                // Poorten updaten & tekenen
+                if (this.gate) {
+                    this.gate.z += this.speed;
+                    const z = this.gate.z;
+                    const persp = z * z;
+                    const y = horizonY + (h - horizonY) * persp;
+                    const boxW = Math.max(36, 130 * persp);
+                    const boxH = Math.max(24, 68 * persp);
+
+                    for (let l = 0; l < 3; l++) {
+                        const lx = this.getLaneX(l, persp, w);
+                        ctx.save();
+                        ctx.fillStyle = 'rgba(79, 70, 229, 0.85)';
+                        ctx.strokeStyle = '#a5b4fc';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.roundRect(lx - boxW / 2, y - boxH, boxW, boxH, 10 * persp);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = `bold ${Math.max(11, Math.round(24 * persp))}px sans-serif`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(this.gate.answers[l], lx, y - boxH / 2);
+                        ctx.restore();
+                    }
+
+                    // Botsingscheck met speler op z >= 0.92
+                    if (this.gate.z >= 0.92) {
+                        if (this.lane === this.gate.correctLane) {
+                            this.score += 15 + this.streak * 2;
+                            this.streak += 1;
+                            this.speed = Math.min(0.011, this.speed + 0.00025);
+                            this.flashColor = 'rgba(16, 185, 129, 0.25)';
+                            this.flashTimer = 10;
+
+                            const badge = document.getElementById('streak-badge');
+                            badge.classList.remove('piep-badge-pop');
+                            void badge.offsetWidth;
+                            badge.classList.add('piep-badge-pop');
+                        } else {
+                            this.lives -= 1;
+                            this.streak = 0;
+                            this.flashColor = 'rgba(244, 63, 94, 0.35)';
+                            this.flashTimer = 14;
+                        }
+
+                        this.updateHUD();
+
+                        if (this.lives <= 0) {
+                            this.running = false;
+                            document.getElementById('metro-overlay-title').textContent = `Game Over! Score: ${this.score}`;
+                            document.getElementById('metro-overlay-sub').textContent = 'Je levens zijn op. Klik hieronder om nog een ronde te sprinten!';
+                            document.getElementById('metro-overlay').classList.remove('hidden');
+                            return;
+                        }
+
+                        this.spawnGate();
+                    }
+                }
+
+                // Speler karakter tekenen (vloeiend tussen sporen bewegen)
+                const targetNormX = [0.22, 0.5, 0.78][this.lane];
+                this.playerX += (targetNormX - this.playerX) * 0.22;
+                const px = this.playerX * w;
+                const py = h - 42;
+
+                // Schaduw
+                ctx.fillStyle = 'rgba(0,0,0,0.5)';
+                ctx.beginPath();
+                ctx.ellipse(px, py + 22, 24, 8, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Runner avatar
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(px, py, 20, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                // Petje / vizier
+                ctx.fillStyle = '#6366f1';
+                ctx.fillRect(px - 14, py - 18, 28, 8);
+
+                // Feedback flits
+                if (this.flashTimer > 0) {
+                    ctx.fillStyle = this.flashColor;
+                    ctx.fillRect(0, 0, w, h);
+                    this.flashTimer--;
+                }
+
+                this.animId = requestAnimationFrame(() => this.loop());
+            }
+        }
+
+        // Easter Egg Confetti
+        function triggerChickEgg(btn) {
+            const colors = ['#facc15', '#818cf8', '#34d399', '#f472b6'];
+            for (let i = 0; i < 14; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti-piece';
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.left = (Math.random() * 40 - 10) + 'px';
+                piece.style.top = '10px';
+                btn.appendChild(piece);
+                setTimeout(() => piece.remove(), 1400);
+            }
+        }
+
+        const compassApp = new CompassApp();
+        const metroGame = new MetroRunnerGame();
+    </script>
 </body>
 </html>
